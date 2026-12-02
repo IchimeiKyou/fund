@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好基金与坏基金 · 零基础看懂版</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1b2230; --ink2:#4a5568; --ink3:#7a8699;
+  --line:#e4e8ef; --good:#0f9d6e; --good-bg:#e8f7f1; --bad:#d64545; --bad-bg:#fdeeee;
+  --accent:#2b5fd9; --accent-bg:#eef3fe; --warn:#c47b00; --warn-bg:#fff6e5;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; font-size:16px; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px; margin:0 auto; padding:0 20px 80px}
+header.hero{
+  background:linear-gradient(135deg,#1b2a4a 0%,#2b5fd9 100%); color:#fff;
+  padding:56px 20px 48px; margin-bottom:32px;
+}
+header.hero .inner{max-width:960px; margin:0 auto}
+header.hero h1{margin:0 0 14px; font-size:34px; line-height:1.35; letter-spacing:-.5px}
+header.hero p{margin:0; color:#cfdcff; font-size:16px; max-width:680px}
+header.hero .tag{
+  display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28);
+  padding:4px 12px; border-radius:99px; font-size:13px; margin-bottom:18px; letter-spacing:.5px;
+}
+h2{
+  font-size:24px; margin:52px 0 8px; padding-left:14px; border-left:5px solid var(--accent);
+  line-height:1.4;
+}
+h2 .num{color:var(--accent); font-weight:800; margin-right:6px}
+h3{font-size:18px; margin:32px 0 10px}
+p{margin:12px 0}
+.lead{color:var(--ink2); font-size:16px; margin-bottom:20px}
+
+/* 目录 */
+.toc{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 26px; margin-top:28px}
+.toc h4{margin:0 0 12px; font-size:15px; color:var(--ink3); letter-spacing:1px; font-weight:600}
+.toc ol{margin:0; padding-left:20px; columns:2; column-gap:32px}
+.toc li{margin:6px 0}
+.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dashed var(--line)}
+.toc a:hover{color:var(--accent); border-color:var(--accent)}
+
+/* 术语 */
+.term{
+  background:var(--accent-bg); color:#1c46a8; border-radius:5px; padding:1px 6px;
+  font-weight:600; cursor:help; border-bottom:1px solid #b9cdf7; white-space:nowrap;
+}
+.tip{
+  background:#fffdf5; border:1px solid #f0e0b8; border-left:4px solid var(--warn);
+  border-radius:8px; padding:14px 18px; margin:18px 0; font-size:15px; color:#5b4a20;
+}
+.tip b{color:#8a5a00}
+.tip::before{content:"💡 白话解释"; display:block; font-weight:700; color:var(--warn); margin-bottom:6px; font-size:14px}
+
+/* 卡片 */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin:18px 0}
+.card.good{border-left:5px solid var(--good)}
+.card.bad{border-left:5px solid var(--bad)}
+.card.neutral{border-left:5px solid var(--accent)}
+.card h4{margin:0 0 6px; font-size:17px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.badge{font-size:12px; padding:2px 9px; border-radius:99px; font-weight:700; letter-spacing:.3px}
+.badge.good{background:var(--good-bg); color:var(--good)}
+.badge.bad{background:var(--bad-bg); color:var(--bad)}
+.badge.mid{background:var(--warn-bg); color:var(--warn)}
+.card .meta{font-size:13px; color:var(--ink3); margin-bottom:10px}
+.card p{font-size:15px; margin:8px 0}
+.card .why{background:#fafbfd; border-radius:8px; padding:12px 14px; font-size:14.5px; color:var(--ink2); margin-top:12px}
+.card .why b{color:var(--ink)}
+
+/* 表格 */
+.table-wrap{overflow-x:auto; margin:20px 0; border:1px solid var(--line); border-radius:var(--radius); background:var(--card)}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:620px}
+th,td{padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+th{background:#f2f5fa; font-weight:700; font-size:13.5px; color:var(--ink2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.g{color:var(--good); font-weight:600}
+td.b{color:var(--bad); font-weight:600}
+
+/* 数据条 */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:22px 0}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px}
+.stat .n{font-size:28px; font-weight:800; color:var(--accent); line-height:1.2}
+.stat .n.red{color:var(--bad)}
+.stat .n.green{color:var(--good)}
+.stat .l{font-size:13.5px; color:var(--ink2); margin-top:6px}
+
+/* 清单 */
+ul.check{list-style:none; padding:0; margin:14px 0}
+ul.check li{padding:9px 0 9px 32px; position:relative; font-size:15px; border-bottom:1px dashed var(--line)}
+ul.check li:last-child{border-bottom:none}
+ul.check li::before{position:absolute; left:0; top:9px; font-weight:800; font-size:15px}
+ul.check.yes li::before{content:"✓"; color:var(--good)}
+ul.check.no li::before{content:"✕"; color:var(--bad)}
+
+/* 术语小抄 */
+.glossary{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin:20px 0}
+.gitem{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.gitem dt{font-weight:800; color:var(--accent); font-size:15.5px; margin-bottom:6px}
+.gitem dd{margin:0; font-size:14.5px; color:var(--ink2)}
+.gitem dd .say{color:var(--ink); display:block; margin-top:6px; padding-left:10px; border-left:2px solid var(--good)}
+
+/* 图表 */
+.figure{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px 16px; margin:22px 0}
+.figure .fig-title{font-size:15.5px; font-weight:800; color:var(--ink); margin:0 0 4px}
+.figure .fig-sub{font-size:13px; color:var(--ink3); margin:0 0 14px}
+.figure svg{width:100%; height:auto; display:block; overflow:visible}
+.figure .figcap{
+  font-size:14px; color:var(--ink2); margin:14px 0 0; padding:12px 14px;
+  background:#fafbfd; border-radius:8px; border-left:3px solid var(--accent);
+}
+.figure .figcap b{color:var(--ink)}
+.figure .figsrc{font-size:12px; color:var(--ink3); margin:10px 0 0}
+.figure .legend{display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--ink2); margin-bottom:10px}
+.figure .legend span{display:inline-flex; align-items:center; gap:6px}
+.figure .legend i{width:11px; height:11px; border-radius:3px; display:inline-block}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+
+/* 结语 */
+.final{background:linear-gradient(135deg,#1b2a4a,#2b5fd9); color:#fff; border-radius:var(--radius); padding:30px 32px; margin:44px 0 0}
+.final h3{color:#fff; margin-top:0}
+.final ol{padding-left:22px; color:#dde7ff}
+.final li{margin:8px 0}
+.disc{font-size:13px; color:var(--ink3); margin-top:40px; padding-top:20px; border-top:1px solid var(--line); line-height:1.8}
+.src{font-size:12.5px; color:var(--ink3)}
+.src a{color:var(--ink3); text-decoration:underline dotted}
+@media(max-width:640px){
+  header.hero h1{font-size:25px}
+  .toc ol{columns:1}
+  h2{font-size:20px}
+  .wrap{padding:0 14px 60px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <span class="tag">写给完全不懂金融的朋友</span>
+    <h1>好基金与坏基金：<br>用真实案例讲清这件事</h1>
+    <p>这篇东西不教你赚快钱，只教你两件事：怎么认出"好东西"，怎么躲开"看着像好东西的坑"。所有术语第一次出现时，都会用一句人话解释。</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="toc">
+  <h4>目录</h4>
+  <ol>
+    <li><a href="#s1">先说清：基金到底是个啥</a></li>
+    <li><a href="#s2">好基金长什么样（6 个特征 + 真实例子）</a></li>
+    <li><a href="#s2b">一个反直觉的算术：跌 34% 要涨 51% 才回本</a></li>
+    <li><a href="#s3">坏基金长什么样（6 个坑 + 真实案例）</a></li>
+    <li><a href="#s4">一张表看完：好 vs 坏</a></li>
+    <li><a href="#s5">比"选基金"更重要的事：别乱操作</a></li>
+    <li><a href="#s6">术语小抄（看不懂就翻这里）</a></li>
+    <li><a href="#s7">给新手的 8 条落地建议</a></li>
+  </ol>
+</div>
+
+<h2 id="s1"><span class="num">01</span>先说清：基金到底是个啥</h2>
+<p class="lead">不理解这句话，后面全是天书。</p>
+
+<div class="tip">
+<b>基金 = 很多人把钱凑到一个大池子里，交给专业的人（基金经理）去买股票、债券。</b><br>
+你买 1000 块，就是买了这个池子里的一小份。池子赚钱，你那一小份就变多；池子亏钱，你那一小份就变少。你不需要自己研究股票，但要承担"他买错了"的后果。
+</div>
+
+<p>基金分两大类，这个区别是全文的基础：</p>
+
+<div class="card neutral">
+  <h4>① 指数基金（被动型）<span class="badge mid">跟着抄作业</span></h4>
+  <p><b>怎么干：</b>不猜哪只股票好，直接照着某个<span class="term" title="指数：一篮子股票的加权平均价格，用来代表某一片市场">指数</span>的成分股买一遍。比如沪深300指数里有 300 家公司，它就按比例全买。</p>
+  <p><b>赚什么钱：</b>赚整个市场平均水平的钱。市场涨 10%，它大概涨 10%。</p>
+  <p><b>特点：</b>费率低、不依赖某个明星经理、不会"跑偏"。</p>
+</div>
+
+<div class="card neutral">
+  <h4>② 主动基金（主动型）<span class="badge mid">经理自己选股</span></h4>
+  <p><b>怎么干：</b>基金经理自己研究、自己挑股票，目标是比市场平均赚得多。</p>
+  <p><b>赚什么钱：</b>赚市场平均 + 经理本事（也可能变成 市场平均 − 经理失误）。</p>
+  <p><b>特点：</b>费率高、成败高度依赖人、可能风格跑偏。</p>
+</div>
+
+<div class="tip">
+<b>"费率"是什么？</b>就是基金公司每年从你的钱里扣的管理费，按比例扣，不管你赚没赚钱都要扣。<br>
+打个比方：你请人帮你打理菜园，他每年先拿走收成的 1.5%，剩下的才归你。所以费率越低，你留下的越多。
+</div>
+
+<h3>先看一眼"大盘"到底有多颠——这就是"随大盘波动"</h3>
+<p>下面这张图是沪深300指数最近 7 年每一年的涨跌幅。沪深300 就是 A 股最大的 300 家公司，可以理解成"整个市场的体温计"。你买的绝大多数股票基金，涨跌都跟着它走。</p>
+
+<div class="figure">
+  <p class="fig-title">沪深300 指数：每一年的涨跌幅（2018—2024）</p>
+  <p class="fig-sub">单位：%。柱子向上 = 这一年涨了，向下 = 这一年跌了。</p>
+  <div class="legend">
+    <span><i style="background:#d64545"></i>上涨（红）</span>
+    <span><i style="background:#0f9d6e"></i>下跌（绿）</span>
+  </div>
+  <svg viewBox="0 0 720 300" role="img" aria-label="沪深300指数2018至2024年年度涨跌幅柱状图">
+    <!-- 零轴 -->
+    <line x1="58" y1="150" x2="700" y2="150" stroke="#b8c1d1" stroke-width="1.5"/>
+    <!-- 网格 -->
+    <line x1="58" y1="50" x2="700" y2="50" stroke="#eef1f6" stroke-width="1"/>
+    <line x1="58" y1="100" x2="700" y2="100" stroke="#eef1f6" stroke-width="1"/>
+    <line x1="58" y1="200" x2="700" y2="200" stroke="#eef1f6" stroke-width="1"/>
+    <line x1="58" y1="250" x2="700" y2="250" stroke="#eef1f6" stroke-width="1"/>
+    <!-- Y 轴刻度：每 50px = 20% -->
+    <text x="50" y="54" text-anchor="end" font-size="11" fill="#7a8699">+40%</text>
+    <text x="50" y="104" text-anchor="end" font-size="11" fill="#7a8699">+20%</text>
+    <text x="50" y="154" text-anchor="end" font-size="11" fill="#7a8699">0</text>
+    <text x="50" y="204" text-anchor="end" font-size="11" fill="#7a8699">−20%</text>
+    <text x="50" y="254" text-anchor="end" font-size="11" fill="#7a8699">−40%</text>
+
+    <!-- 2018: -25.31% → 高度 25.31*2.5=63.3 -->
+    <rect x="76" y="150" width="58" height="63" fill="#0f9d6e" rx="3"/>
+    <text x="105" y="228" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f9d6e">−25.3%</text>
+    <text x="105" y="278" text-anchor="middle" font-size="12.5" fill="#4a5568">2018</text>
+
+    <!-- 2019: +36.07% → 90.2 -->
+    <rect x="162" y="59.8" width="58" height="90.2" fill="#d64545" rx="3"/>
+    <text x="191" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d64545">+36.1%</text>
+    <text x="191" y="278" text-anchor="middle" font-size="12.5" fill="#4a5568">2019</text>
+
+    <!-- 2020: +27.21% → 68.0 -->
+    <rect x="248" y="82" width="58" height="68" fill="#d64545" rx="3"/>
+    <text x="277" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d64545">+27.2%</text>
+    <text x="277" y="278" text-anchor="middle" font-size="12.5" fill="#4a5568">2020</text>
+
+    <!-- 2021: -5.20% → 13.0 -->
+    <rect x="334" y="150" width="58" height="13" fill="#0f9d6e" rx="3"/>
+    <text x="363" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f9d6e">−5.2%</text>
+    <text x="363" y="278" text-anchor="middle" font-size="12.5" fill="#4a5568">2021</text>
+
+    <!-- 2022: -21.63% → 54.1 -->
+    <rect x="420" y="150" width="58" height="54" fill="#0f9d6e" rx="3"/>
+    <text x="449" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f9d6e">−21.6%</text>
+    <text x="449" y="278" text-anchor="middle" font-size="12.5" fill="#4a5568">2022</text>
+
+    <!-- 2023: -11.38% → 28.5 -->
+    <rect x="506" y="150" width="58" height="28" fill="#0f9d6e" rx="3"/>
+    <text x="535" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f9d6e">−11.4%</text>
+    <text x="535" y="278" text-anchor="middle" font-size="12.5" fill="#4a5568">2023</text>
+
+    <!-- 2024: +14.68% → 36.7 -->
+    <rect x="592" y="113.3" width="58" height="36.7" fill="#d64545" rx="3"/>
+    <text x="621" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d64545">+14.7%</text>
+    <text x="621" y="278" text-anchor="middle" font-size="12.5" fill="#4a5568">2024</text>
+  </svg>
+  <p class="figcap"><b>怎么读这张图：</b>7 年里，涨 3 年、跌 4 年。最好的一年涨 36%，最差的一年跌 25%。<b>2021、2022、2023 连着跌了三年，累计跌掉 34%</b>——意思是 2021 年初投 10 万，到 2023 年底只剩 6.6 万，而且这三年里你什么都做不了，只能看着它跌。<b>这就是"随大盘波动"的真实含义</b>：基金不是存款，它的净值会跟着市场上下大幅晃动。所以第 2 节讲的"好基金"标准里，第一条不是"涨得多"，而是"跌的时候你还能拿得住"。</p>
+  <p class="figsrc">数据来源：沪深300 指数（000300）历年收盘涨跌幅，公开行情数据整理。</p>
+</div>
+
+<div class="tip">
+<b>"大盘"是什么？</b>就是整个股市的整体走势，通常用沪深300、上证指数来代表。<b>"随大盘波动"</b>就是：大盘涨，你的基金大概率涨；大盘跌，你的基金大概率跟着跌。<br>
+<b>为什么这点重要？</b>因为它意味着——<b>你赚的钱很大一部分不是基金经理的本事，而是市场给的</b>。市场跌的时候，再厉害的经理也难独善其身（只是跌得少一点）。理解了这一点，你就不会在市场大跌时骂基金经理，也不会在大涨时以为自己眼光好。
+</div>
+
+<h2 id="s2"><span class="num">02</span>好基金长什么样</h2>
+<p class="lead">好的基金不是"涨得最猛的那只"，而是"十年后你还在、并且还在赚钱的那只"。下面 6 个特征，每一个都配真实例子。</p>
+
+<h3>特征 1：费率足够低——省下的就是赚到的</h3>
+
+<div class="card good">
+  <h4>真实例子：2024 年 11 月，千亿级 ETF 集体降费<span class="badge good">好</span></h4>
+  <div class="meta">来源：新浪财经 / 东方财富，2024-11-19</div>
+  <p>2024 年 11 月 19 日晚间，华泰柏瑞、华夏、易方达、南方、嘉实等多家基金公司集中公告：把旗下沪深300ETF 等产品的<b>管理费从每年 0.50% 降到 0.15%，托管费从 0.10% 降到 0.05%</b>，全部降到指数基金的最低一档。</p>
+  <p>这不是小钱。管理费 + 托管费从 0.60% 降到 0.20%，等于每年少扣 0.4 个百分点。10 万块放 20 年，光这一项就能差出几万块。</p>
+  <div class="why"><b>为什么这是"好"的信号：</b>指数基金买的东西都一样（都是那 300 家公司），业绩差别很小，所以<b>费率就是最确定、最能比较的那一项</b>。同样跟踪沪深300，一家收 0.6%、一家收 0.2%，长期看后者一定赢。</div>
+</div>
+
+<div class="tip">
+<b>"托管费"是什么？</b>你的钱不放基金公司自己手里，而是放在银行（托管行）看着，防止被挪用。银行收的这笔看管费就是托管费。它和管理费一样，每年都扣。
+</div>
+
+<div class="figure">
+  <p class="fig-title">图 1：费率差 1.3%，20 年后差多少钱？</p>
+  <p class="fig-sub">假设本金 10 万元，基金本身每年赚 8%，只有费率不同</p>
+  <div class="legend">
+    <span><i style="background:#2b5fd9"></i>低费率 0.20%（0.15% 管理费 + 0.05% 托管费）</span>
+    <span><i style="background:#d64545"></i>高费率 1.50%（还按老标准收）</span>
+  </div>
+  <svg viewBox="0 0 720 300" role="img" aria-label="费率对20年复利的影响对比折线图">
+    <line x1="62" y1="250" x2="700" y2="250" stroke="#c9d1de" stroke-width="1"/>
+    <line x1="62" y1="20" x2="62" y2="250" stroke="#c9d1de" stroke-width="1"/>
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="62" y1="204" x2="700" y2="204"/>
+      <line x1="62" y1="158" x2="700" y2="158"/>
+      <line x1="62" y1="112" x2="700" y2="112"/>
+      <line x1="62" y1="66" x2="700" y2="66"/>
+      <line x1="62" y1="20" x2="700" y2="20"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="end">
+      <text x="54" y="254">10万</text>
+      <text x="54" y="208">20万</text>
+      <text x="54" y="162">30万</text>
+      <text x="54" y="116">40万</text>
+      <text x="54" y="70">50万</text>
+      <text x="54" y="24">60万</text>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="middle">
+      <text x="62" y="270">第0年</text>
+      <text x="221" y="270">第5年</text>
+      <text x="380" y="270">第10年</text>
+      <text x="539" y="270">第15年</text>
+      <text x="698" y="270">第20年</text>
+    </g>
+    <!-- 低费率 0.20%：10万*(1.078)^n -->
+    <polyline fill="none" stroke="#2b5fd9" stroke-width="3" stroke-linejoin="round"
+      points="62,250 221,211 380,168 539,121 698,71"/>
+    <!-- 高费率 1.50%：10万*(1.065)^n -->
+    <polyline fill="none" stroke="#d64545" stroke-width="3" stroke-linejoin="round"
+      points="62,250 221,215 380,176 539,134 698,89"/>
+    <circle cx="698" cy="71" r="5" fill="#2b5fd9"/>
+    <circle cx="698" cy="89" r="5" fill="#d64545"/>
+    <text x="688" y="52" font-size="13" font-weight="800" fill="#2b5fd9" text-anchor="end">44.9 万</text>
+    <text x="688" y="112" font-size="13" font-weight="800" fill="#d64545" text-anchor="end">35.2 万</text>
+    <line x1="672" y1="66" x2="672" y2="94" stroke="#c47b00" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="664" y="84" font-size="12" font-weight="800" fill="#c47b00" text-anchor="end">差 9.7 万</text>
+  </svg>
+  <p class="figcap"><b>这张图在说什么：</b>两条线起点一样（10 万），基金本身赚钱能力也一样（都赚 8%），<b>唯一的区别就是每年被扣走的费率</b>。20 年后，一条变成 44.9 万，另一条只有 35.2 万，<b>差出 9.7 万——接近你本金的 1 倍</b>。<br>
+  注意两条线在前 5 年几乎重合，越到后面分得越开。这就是"复利"：<b>被多扣的那点钱，本来是可以继续生钱的</b>，所以拖到 20 年就变成了大数目。</p>
+  <p class="figsrc">说明：按年化 8% 复利计算（低费率实际年化 7.80%，高费率 6.50%），仅为演示费率影响，不代表任何产品未来收益。</p>
+</div>
+
+<h3>特征 2：长期业绩稳定，而不是某一年爆发</h3>
+
+<div class="card good">
+  <h4>真实例子：连续 9 年每年都跑赢沪深300 的基金，全市场只有 3 只<span class="badge good">好</span></h4>
+  <div class="meta">来源：新浪财经（Choice 数据），2025-01-06，统计区间 2016—2024 年</div>
+  <p>筛选全市场的主动权益基金，能做到 <b>2016 到 2024 年每一年都跑赢沪深300指数</b>的，只有 3 只：</p>
+  <ul class="check yes">
+    <li><b>大成高新技术产业股票</b>：成立以来累计回报 <b>343.48%</b>，同期沪深300 只有 9.82%。基金经理刘旭从 2015 年 7 月开始管理，这 9 年的成绩是他做出来的。</li>
+    <li><b>大成精选增值混合</b>：2004 年成立，累计回报 <b>1154.70%</b>。业内"十倍基"不少，但能连续 9 年跑赢沪深300 的只有它一只。</li>
+    <li><b>嘉实新消费股票</b>：基金经理谭丽管理近 8 年，累计上涨 150.60%，年化回报 12.64%。她的换手率长期低于 100%，有时连 50% 都不到——意思是<b>买了就拿着，不折腾</b>。</li>
+  </ul>
+  <div class="why"><b>为什么这是"好"：</b>注意关键点不是"某年赚了 100%"，而是<b>连续 9 年</b>。一年翻倍靠运气，九年不翻车才是本事。这也说明"看排行榜第一名"是错的筛选方法——<b>该看的是"每年都不掉队"</b>。</div>
+</div>
+
+<div class="figure">
+  <p class="fig-title">图 2：累计收益率——"成立以来"到底差多少</p>
+  <p class="fig-sub">横条长度 = 从基金成立那天算起，到现在一共涨了多少（不是年化）</p>
+  <div class="legend">
+    <span><i style="background:#0f9d6e"></i>主动基金（靠经理选股）</span>
+    <span><i style="background:#7a8699"></i>沪深300 指数（市场平均分）</span>
+  </div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="三只基金与沪深300累计收益率对比横条图">
+    <!-- 坐标轴刻度 -->
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="200" y1="30" x2="200" y2="215"/>
+      <line x1="290" y1="30" x2="290" y2="215"/>
+      <line x1="380" y1="30" x2="380" y2="215"/>
+      <line x1="470" y1="30" x2="470" y2="215"/>
+      <line x1="560" y1="30" x2="560" y2="215"/>
+      <line x1="650" y1="30" x2="650" y2="215"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="middle">
+      <text x="200" y="232">0%</text>
+      <text x="290" y="232">200%</text>
+      <text x="380" y="232">400%</text>
+      <text x="470" y="232">600%</text>
+      <text x="560" y="232">800%</text>
+      <text x="650" y="232">1000%</text>
+    </g>
+
+    <!-- 大成精选增值 1154.70% -> 满宽 650 -->
+    <text x="192" y="52" font-size="12.5" fill="#1b2230" text-anchor="end" font-weight="700">大成精选增值混合</text>
+    <rect x="200" y="38" width="450" height="22" rx="4" fill="#0f9d6e"/>
+    <text x="644" y="54" font-size="12.5" font-weight="800" fill="#0f9d6e" text-anchor="end">1154.70%</text>
+
+    <!-- 大成高新技术 343.48% -> 450*343.48/1154.7 = 133.9 -->
+    <text x="192" y="92" font-size="12.5" fill="#1b2230" text-anchor="end" font-weight="700">大成高新技术产业</text>
+    <rect x="200" y="78" width="134" height="22" rx="4" fill="#0f9d6e"/>
+    <text x="342" y="94" font-size="12.5" font-weight="800" fill="#0f9d6e">343.48%</text>
+
+    <!-- 嘉实新消费 150.60% -> 450*150.6/1154.7 = 58.7 -->
+    <text x="192" y="132" font-size="12.5" fill="#1b2230" text-anchor="end" font-weight="700">嘉实新消费股票</text>
+    <rect x="200" y="118" width="59" height="22" rx="4" fill="#0f9d6e"/>
+    <text x="267" y="134" font-size="12.5" font-weight="800" fill="#0f9d6e">150.60%</text>
+
+    <!-- 沪深300 9.82% -> 450*9.82/1154.7 = 3.8 -->
+    <text x="192" y="172" font-size="12.5" fill="#1b2230" text-anchor="end" font-weight="700">沪深300 指数</text>
+    <rect x="200" y="158" width="4" height="22" rx="2" fill="#7a8699"/>
+    <text x="212" y="174" font-size="12.5" font-weight="800" fill="#d64545">9.82%</text>
+    <circle cx="206" cy="169" r="14" fill="none" stroke="#d64545" stroke-width="1.5" stroke-dasharray="3 3"/>
+  </svg>
+  <p class="figcap"><b>这张图最该注意的，是最后那条几乎看不见的灰条。</b>沪深300 只有 9.82%，画在这张图上短到只剩一根线——<b>而它代表的是"市场平均水平"</b>，也就是你不选基金、闭眼买指数的结果。<br>
+  <b>但请别误会：</b>这三只基金是"连续 9 年跑赢沪深300"的<b>全市场仅有的 3 只</b>，是幸存者。而且它们的"成立以来"起点各不相同（大成精选增值 2004 年成立，比沪深300 这段统计的起点早得多），<b>所以这几根条不能直接比高低</b>，只能说明"选对了能差出这么多"。<br>
+  <b>真正要记的是：</b>差距不是靠某一年暴涨拉开的，是靠<b>每一年都少输一点、多赢一点</b>，20 年滚下来变成几十倍。</p>
+  <p class="figsrc">数据来源：新浪财经（Choice 数据），2025-01-06。累计回报为各基金成立以来口径，统计起点不同，仅供量级参考。</p>
+</div>
+
+<div class="tip">
+<b>"跑赢沪深300"是什么意思？</b>沪深300 是 A 股最有代表性的 300 家大公司，可以理解成"市场平均分"。跑赢它，就是比市场平均考得好。<b>"超额收益"</b>就是比市场平均多出来的那一部分。
+</div>
+
+<h3>特征 3：规模适中——不太小，也别太大</h3>
+
+<div class="card good">
+  <h4>真实例子：4 只沪深300ETF 规模合计 9450 亿，占全市场 ETF 四分之一<span class="badge good">好</span></h4>
+  <div class="meta">来源：新浪财经，2024-11-19</div>
+  <p>华泰柏瑞、易方达、华夏、嘉实 4 只沪深300ETF，规模都超过千亿，合计约 9450 亿元。规模大意味着：买卖的人多，你想卖随时有人接，不会出现"卖不出去"的尴尬。</p>
+  <div class="why"><b>为什么这是"好"：</b>对指数基金来说，<b>规模大 = 流动性好 = 不容易清盘</b>。但注意，这个优点只适用于指数基金；对主动基金来说，规模太大反而是负担（见下面第 3 个坑）。</div>
+</div>
+
+<div class="tip">
+<b>"流动性"是什么？</b>就是"能不能马上换成钱"。流动性好 = 随时能卖、价格公道；流动性差 = 想卖没人接，只能降价甩。
+</div>
+
+<h3>特征 4：投资风格不跑偏——说买什么就买什么</h3>
+
+<div class="card good">
+  <h4>真实例子：嘉实新消费——叫"消费"就老老实实投消费<span class="badge good">好</span></h4>
+  <div class="meta">来源：新浪财经，2025-01-06</div>
+  <p>嘉实新消费是那 3 只"连续 9 年跑赢沪深300"里唯一的主题基金。基金经理谭丽的做法是：<b>不追市场最热的高估值成长股，坚持长期持有，换手率长期低于 100%</b>。19 个季度的重仓股里，有 8 只被一直拿着；其中 16 个季度重仓股收益超过同期沪深300。</p>
+  <div class="why"><b>为什么这是"好"：</b>你买"消费主题"基金，是想配一块消费资产。<b>如果它偷偷跑去买新能源，你以为的配置就失效了</b>——你以为自己有 20% 消费 + 20% 科技，结果变成 40% 科技，风险全堆在一处。风格稳定，你才管得住自己的整体风险。</div>
+</div>
+
+<h3>特征 5：靠制度而不是靠"明星"</h3>
+
+<div class="card good">
+  <h4>真实例子：监管明确要求"扭转过度依赖明星基金经理"<span class="badge good">好</span></h4>
+  <div class="meta">来源：网易财经 / 证券时报，2022 年 4 月证监会《加快推进公募基金行业高质量发展的意见》</div>
+  <p>原文提法：基金公司要做好投研能力的积累与传承，<b>扭转过度依赖明星基金经理的发展模式</b>；引导销售机构践行<b>"逆向销售"</b>，不要在市场最热的时候猛推产品。</p>
+  <div class="why"><b>为什么这是"好"的信号：</b>基金行业自己承认了"造星"是问题。一只真正可靠的基金，应该是<b>换个人管也还行</b>（因为有团队和制度），而不是"经理一走就崩"。这也是为什么指数基金更"抗人祸"——它压根不需要明星。</div>
+</div>
+
+<div class="tip">
+<b>"逆向销售"是什么意思？</b>就是"人少的时候卖，人多的时候别推"。正常的商业逻辑是"什么火卖什么"，但基金恰恰相反：<b>最火的时候买，往往是最贵的时候</b>。
+</div>
+
+<h3>特征 6：你拿得住——这比基金本身更重要</h3>
+
+<div class="card good">
+  <h4>真实例子：股债搭配 + 定投，盈利概率明显更高<span class="badge good">好</span></h4>
+  <div class="meta">来源：中国基金报 / 蚂蚁基金数据，2025-09-19</div>
+  <p>蚂蚁基金平台 2.15 亿基民的数据显示，三类行为能明显提高盈利概率：</p>
+  <ul class="check yes">
+    <li><b>做好股债配置</b>的基民，盈利概率比只买单一资产的高 <b>6%</b>。</li>
+    <li><b>坚持定投</b>的基民，盈利概率高 <b>17%</b>；在市场低位补仓的，高 <b>18%</b>。</li>
+    <li>2019 年 4 月到 2022 年 2 月，"20% 股票基金 + 80% 债券基金"的组合累计收益 <b>11.85%</b>，最大回撤只有 <b>5.04%</b>；同期沪深300 收益相近，但最大回撤高达 <b>23.75%</b>。</li>
+  </ul>
+  <div class="why"><b>为什么这是"好"：</b>两种做法收益差不多，但一个中途只跌 5%，一个中途跌了 24%。<b>跌 24% 的时候大部分人已经割肉跑路了</b>，所以最终赚到钱的，是那个跌得少、拿得住的人。基金再好，你拿不住也白搭。</div>
+</div>
+
+<div class="tip">
+<b>"最大回撤"是什么？</b>就是从最高点跌到最低点，最多跌了多少。跌 24% 意味着 10 万块一度变成 7.6 万——这是绝大多数人受不了、会忍不住卖掉的幅度。<br>
+<b>"定投"是什么？</b>每月固定日期买固定金额，不管涨跌都买。跌的时候自动买得更多，涨的时候买得少，长期把成本摊平。
+</div>
+
+<div class="figure">
+  <p class="fig-title">图 3：收益差不多，但"中途有多难受"差 4 倍</p>
+  <p class="fig-sub">2019 年 4 月 — 2022 年 2 月，两种做法的对比</p>
+  <div class="legend">
+    <span><i style="background:#2b5fd9"></i>20% 股票 + 80% 债券</span>
+    <span><i style="background:#7a8699"></i>全买沪深300</span>
+  </div>
+  <svg viewBox="0 0 720 260" role="img" aria-label="股债组合与沪深300的收益与最大回撤对比柱状图">
+    <line x1="70" y1="200" x2="700" y2="200" stroke="#c9d1de" stroke-width="1"/>
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="70" y1="160" x2="700" y2="160"/>
+      <line x1="70" y1="120" x2="700" y2="120"/>
+      <line x1="70" y1="80" x2="700" y2="80"/>
+      <line x1="70" y1="40" x2="700" y2="40"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="end">
+      <text x="62" y="204">0%</text>
+      <text x="62" y="164">5%</text>
+      <text x="62" y="124">10%</text>
+      <text x="62" y="84">15%</text>
+      <text x="62" y="44">20%</text>
+    </g>
+    <!-- 左组：累计收益 -->
+    <text x="215" y="228" font-size="13" font-weight="700" fill="#1b2230" text-anchor="middle">累计收益（越高越好）</text>
+    <!-- 11.85% -> 160px per 20% => 8px per 1% => 94.8 -->
+    <rect x="150" y="105" width="62" height="95" rx="4" fill="#2b5fd9"/>
+    <text x="181" y="97" font-size="12.5" font-weight="800" fill="#2b5fd9" text-anchor="middle">11.85%</text>
+    <text x="181" y="220" font-size="11.5" fill="#7a8699" text-anchor="middle">股债组合</text>
+    <!-- 沪深300 "收益相近" 用虚线占位 -->
+    <rect x="238" y="101" width="62" height="99" rx="4" fill="#7a8699"/>
+    <text x="269" y="93" font-size="12.5" font-weight="800" fill="#7a8699" text-anchor="middle">相近</text>
+    <text x="269" y="220" font-size="11.5" fill="#7a8699" text-anchor="middle">沪深300</text>
+
+    <line x1="385" y1="30" x2="385" y2="215" stroke="#e4e8ef" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <!-- 右组：最大回撤 -->
+    <text x="540" y="228" font-size="13" font-weight="700" fill="#1b2230" text-anchor="middle">最大回撤（越低越好）</text>
+    <!-- 5.04% -> 8px per 1% => 40.3 -->
+    <rect x="470" y="160" width="62" height="40" rx="4" fill="#2b5fd9"/>
+    <text x="501" y="152" font-size="12.5" font-weight="800" fill="#2b5fd9" text-anchor="middle">5.04%</text>
+    <text x="501" y="220" font-size="11.5" fill="#7a8699" text-anchor="middle">股债组合</text>
+    <!-- 23.75% -> 超出 20% 轴，用断轴符号 -->
+    <rect x="558" y="40" width="62" height="160" rx="4" fill="#d64545"/>
+    <path d="M558 118 l62 0" stroke="#fff" stroke-width="2"/>
+    <text x="589" y="32" font-size="12.5" font-weight="800" fill="#d64545" text-anchor="middle">23.75%</text>
+    <text x="589" y="220" font-size="11.5" fill="#7a8699" text-anchor="middle">沪深300</text>
+  </svg>
+  <p class="figcap"><b>左边两根柱子告诉你"最后赚了多少"，右边两根告诉你"中途有多难受"。</b><br>
+  左边：两者收益接近（组合 11.85%，沪深300 差不多）。<br>
+  右边：<b>组合最多只跌 5.04%，沪深300 一度跌了 23.75% —— 差 4 倍多</b>。<br>
+  <b>这就是关键：</b>收益差不多的情况下，一边是"最多亏 5 千"，一边是"最多亏 2.4 万"。<b>多数人在后者里撑不到最后</b>，在最低点卖掉，于是"账面上的相近收益"变成了"实际上的亏损"。<b>跌得少，你才拿得住；拿得住，收益才真正属于你。</b></p>
+  <p class="figsrc">数据来源：中国基金报 / 蚂蚁基金，2025-09-19（2.15 亿基民行为数据）。沪深300 同期收益为"相近"水平，未取精确值。</p>
+</div>
+
+<div class="figure">
+  <p class="fig-title">图 4：同样是"10 万块"，中途的过山车完全不一样</p>
+  <p class="fig-sub">把上面那组数据画成"你的账户余额变化"（示意曲线，非逐日真实净值）</p>
+  <div class="legend">
+    <span><i style="background:#2b5fd9"></i>20% 股票 + 80% 债券（最多跌到 9.5 万）</span>
+    <span><i style="background:#d64545"></i>全买沪深300（最多跌到 7.6 万）</span>
+  </div>
+  <svg viewBox="0 0 720 290" role="img" aria-label="两种组合的资金曲线示意，展示最大回撤差异">
+    <line x1="66" y1="240" x2="700" y2="240" stroke="#c9d1de" stroke-width="1"/>
+    <line x1="66" y1="20" x2="66" y2="240" stroke="#c9d1de" stroke-width="1"/>
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="66" y1="196" x2="700" y2="196"/>
+      <line x1="66" y1="152" x2="700" y2="152"/>
+      <line x1="66" y1="108" x2="700" y2="108"/>
+      <line x1="66" y1="64" x2="700" y2="64"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="end">
+      <text x="58" y="244">7万</text>
+      <text x="58" y="200">8万</text>
+      <text x="58" y="156">9万</text>
+      <text x="58" y="112">10万</text>
+      <text x="58" y="68">11万</text>
+      <text x="58" y="24">12万</text>
+    </g>
+    <line x1="66" y1="112" x2="700" y2="112" stroke="#b9cdf7" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="694" y="106" font-size="11" fill="#2b5fd9" text-anchor="end">本金 10 万</text>
+
+    <!-- 股债组合：10万 -> 9.5万 -> 11.2万 -->
+    <polyline fill="none" stroke="#2b5fd9" stroke-width="3.2" stroke-linejoin="round"
+      points="66,112 150,100 230,120 300,134 370,124 450,96 530,84 610,72 690,58"/>
+    <!-- 沪深300：10万 -> 7.6万 -> 11.2万 -->
+    <polyline fill="none" stroke="#d64545" stroke-width="3.2" stroke-linejoin="round"
+      points="66,112 150,88 230,140 300,206 370,178 450,124 530,96 610,78 690,58"/>
+
+    <circle cx="300" cy="134" r="5" fill="#2b5fd9"/>
+    <text x="300" y="152" font-size="12" font-weight="800" fill="#2b5fd9" text-anchor="middle">9.5 万</text>
+    <circle cx="300" cy="206" r="5" fill="#d64545"/>
+    <text x="300" y="224" font-size="12" font-weight="800" fill="#d64545" text-anchor="middle">7.6 万</text>
+    <line x1="300" y1="140" x2="300" y2="200" stroke="#c47b00" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="312" y="176" font-size="11.5" font-weight="800" fill="#c47b00">差 1.9 万</text>
+    <text x="690" y="46" font-size="12" font-weight="800" fill="#1b2230" text-anchor="end">终点相近</text>
+  </svg>
+  <p class="figcap"><b>看两条线最深的那个坑。</b>红线（全买沪深300）在中间掉到了 <b>7.6 万</b>，蓝线（股债组合）只掉到 <b>9.5 万</b>。<b>最后两者都回到相近的位置</b>——但过程完全不同。<br>
+  <b>为什么"过程"比"结果"更要紧？</b>因为人是看账户余额做决定的。跌到 7.6 万那天，你打开 App 看到亏了 24%，很可能就卖了；卖了之后，后面涨回来的部分<b>一分钱都跟你没关系</b>。所以真实世界里，"收益相近"的两个方案，最后一个人赚到、一个人亏掉，差别就在这个坑有多深。<br>
+  <b>这就是"最大回撤"为什么值得你专门去看一眼。</b></p>
+  <p class="figsrc">说明：曲线为示意，用于表达"回撤深浅"的差异；端点数值取自 5.04% / 23.75% 最大回撤与 11.85% 累计收益，非逐日真实净值走势。</p>
+</div>
+
+<h2 id="s2b"><span class="num">02+</span>一个反直觉的算术：跌 34% 要涨 51% 才回本</h2>
+<p class="lead">这一节只有一张图，但它可能是全文最该记住的一张。<b>它不讲怎么挑基金，只讲一个数学事实</b>——而这个事实决定了你该"进攻"还是"防守"。</p>
+
+<div class="figure">
+  <p class="fig-title">图 5：跌下去容易，涨回来难——这不是心态问题，是算术</p>
+  <p class="fig-sub">左柱：你要跌多少；右柱：想回到原点，必须涨多少</p>
+  <div class="legend">
+    <span><i style="background:#d64545"></i>跌幅（亏掉的部分）</span>
+    <span><i style="background:#2f9e6e"></i>回本需要的涨幅</span>
+  </div>
+  <svg viewBox="0 0 720 300" role="img" aria-label="不同跌幅对应回本所需涨幅的对比柱状图">
+    <line x1="66" y1="240" x2="700" y2="240" stroke="#c9d1de" stroke-width="1"/>
+    <line x1="66" y1="20" x2="66" y2="240" stroke="#c9d1de" stroke-width="1"/>
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="66" y1="196" x2="700" y2="196"/>
+      <line x1="66" y1="152" x2="700" y2="152"/>
+      <line x1="66" y1="108" x2="700" y2="108"/>
+      <line x1="66" y1="64" x2="700" y2="64"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="end">
+      <text x="58" y="244">0%</text>
+      <text x="58" y="200">25%</text>
+      <text x="58" y="156">50%</text>
+      <text x="58" y="112">75%</text>
+      <text x="58" y="68">100%</text>
+    </g>
+
+    <!-- 组1 跌10% -> 涨11.1% -->
+    <rect x="112" y="222.4" width="42" height="17.6" fill="#d64545" rx="2"/>
+    <rect x="158" y="220.5" width="42" height="19.5" fill="#2f9e6e" rx="2"/>
+    <text x="133" y="214" font-size="11.5" font-weight="800" fill="#d64545" text-anchor="middle">−10%</text>
+    <text x="179" y="212" font-size="11.5" font-weight="800" fill="#2f9e6e" text-anchor="middle">+11.1%</text>
+    <text x="156" y="262" font-size="12.5" font-weight="700" fill="#1b2230" text-anchor="middle">跌 10%</text>
+
+    <!-- 组2 跌20% -> 涨25% -->
+    <rect x="232" y="204.8" width="42" height="35.2" fill="#d64545" rx="2"/>
+    <rect x="278" y="196" width="42" height="44" fill="#2f9e6e" rx="2"/>
+    <text x="253" y="198" font-size="11.5" font-weight="800" fill="#d64545" text-anchor="middle">−20%</text>
+    <text x="299" y="190" font-size="11.5" font-weight="800" fill="#2f9e6e" text-anchor="middle">+25%</text>
+    <text x="276" y="262" font-size="12.5" font-weight="700" fill="#1b2230" text-anchor="middle">跌 20%</text>
+
+    <!-- 组3 跌34% -> 涨51.5% -->
+    <rect x="352" y="180.2" width="42" height="59.8" fill="#d64545" rx="2"/>
+    <rect x="398" y="149.4" width="42" height="90.6" fill="#2f9e6e" rx="2"/>
+    <text x="373" y="174" font-size="11.5" font-weight="800" fill="#d64545" text-anchor="middle">−34%</text>
+    <text x="419" y="143" font-size="11.5" font-weight="800" fill="#2f9e6e" text-anchor="middle">+51.5%</text>
+    <text x="396" y="262" font-size="12.5" font-weight="700" fill="#1b2230" text-anchor="middle">跌 34%</text>
+
+    <!-- 组4 跌50% -> 涨100% -->
+    <rect x="472" y="152" width="42" height="88" fill="#d64545" rx="2"/>
+    <rect x="518" y="64" width="42" height="176" fill="#2f9e6e" rx="2"/>
+    <text x="493" y="146" font-size="11.5" font-weight="800" fill="#d64545" text-anchor="middle">−50%</text>
+    <text x="539" y="58" font-size="11.5" font-weight="800" fill="#2f9e6e" text-anchor="middle">+100%</text>
+    <text x="516" y="262" font-size="12.5" font-weight="700" fill="#1b2230" text-anchor="middle">跌 50%</text>
+
+    <!-- 组5 跌70% -> 涨233% -->
+    <rect x="592" y="116.8" width="42" height="123.2" fill="#d64545" rx="2"/>
+    <rect x="638" y="20" width="42" height="220" fill="#2f9e6e" rx="2" opacity="0.9"/>
+    <text x="613" y="110" font-size="11.5" font-weight="800" fill="#d64545" text-anchor="middle">−70%</text>
+    <text x="659" y="14" font-size="11.5" font-weight="800" fill="#2f9e6e" text-anchor="middle">+233%</text>
+    <text x="636" y="262" font-size="12.5" font-weight="700" fill="#1b2230" text-anchor="middle">跌 70%</text>
+
+    <text x="66" y="288" font-size="11.5" fill="#7a8699">注：最后一组绿柱画到顶就截断了，实际需要 +233%（1 万跌到 3 千，要涨回 1 万得翻 3.3 倍）</text>
+  </svg>
+  <p class="figcap"><b>这张图在说一个纯算术的事实：亏和赚不对称。</b>跌 10% 只要涨 11% 就回来了，看着还挺公平；但跌 34%（就是沪深300 在 2021—2023 那三年干的事），<b>要涨 51.5% 才回本</b>；跌一半，得翻倍才回本。<br>
+  <b>为什么？</b>因为跌的时候，你的"基数"变小了。10 万跌到 6.6 万，再涨 34% 只到 8.8 万——<b>同样的百分比，作用在更小的数字上</b>。<br>
+  <b>所以真正的结论是：防守比进攻重要。</b>这也是为什么前面反复说"少跌才拿得住"、"配点债券"——不是为了多赚，是为了<b>别让自己掉进那个需要翻倍才能爬出来的坑</b>。</p>
+  <p class="figsrc">说明：纯算术推导（回本涨幅 = 1 ÷ (1 − 跌幅) − 1），不涉及任何市场数据。跌 34% 取自沪深300 2021—2023 年累计跌幅。</p>
+</div>
+
+<div class="tip">
+<b>一个能立刻用上的推论：</b>如果一只基金跌了 30%，你会听到有人说"跌这么多了，该反弹了"。<b>但"跌得多"本身不构成上涨理由</b>——它只意味着"回本的门槛被抬高了"。要不要继续拿，取决于它还是不是一只好基金（第 02 节的 6 个特征），而不是取决于它跌了多少。
+</div>
+
+<h2 id="s3"><span class="num">03</span>坏基金长什么样</h2>
+<p class="lead">下面这 6 种，是普通人最容易踩的坑。每一个都有真实案例，不是我编的。</p>
+
+<h3>坑 1：爆款新基——卖得最火的时候，往往是最贵的时候</h3>
+
+<div class="card bad">
+  <h4>真实案例：鹏华创新未来——2 天售罄、首发 120 亿，成立后亏 37%<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：网易财经 / 证券时报，Wind 数据截至 2022-06-10</div>
+  <p>这只基金 2020 年 9 月成立，<b>2 天就卖光了，首发规模 120 亿元</b>。基金经理王宗合当时被称为"国民基金经理"。但从 2021 年初开始净值一路下滑，<b>成立以来亏损 37%</b>，规模缩水到 46.67 亿元。</p>
+  <p>更关键的是它怎么亏的：2021 年四季度<b>大幅减持白酒、重仓新能源</b>，结果白酒大涨、新能源开始暴跌；2022 年一季度又<b>减仓新能源、重仓银行</b>，结果两个板块的走势又和判断相反。<b>连续两次踩错点。</b></p>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>爆款基金的钱是"在最热的时候冲进来的"，而最热的时候通常也是资产最贵的时候。更麻烦的是，<b>突然进来 120 亿，经理被迫在高位建仓</b>，想调头都难。</div>
+</div>
+
+<div class="figure">
+  <p class="fig-title">图 6：爆款基金的钱一涌进来，超额收益就消失了</p>
+  <p class="fig-sub">晨星统计 3023 次"规模激增"事件，看激增前后发生了什么</p>
+  <div class="legend">
+    <span><i style="background:#0f9d6e"></i>年均超额收益（比大盘多赚多少）</span>
+    <span><i style="background:#d64545"></i>规模激增后，超额收益转负的基金占比</span>
+  </div>
+  <svg viewBox="0 0 720 300" role="img" aria-label="爆款基金规模激增前后超额收益衰减图">
+    <line x1="70" y1="230" x2="700" y2="230" stroke="#c9d1de" stroke-width="1"/>
+    <line x1="70" y1="24" x2="70" y2="230" stroke="#c9d1de" stroke-width="1"/>
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="70" y1="180" x2="700" y2="180"/>
+      <line x1="70" y1="130" x2="700" y2="130"/>
+      <line x1="70" y1="80" x2="700" y2="80"/>
+      <line x1="70" y1="30" x2="700" y2="30"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="end">
+      <text x="62" y="234">0%</text>
+      <text x="62" y="184">+2%</text>
+      <text x="62" y="134">+4%</text>
+      <text x="62" y="84">+6%</text>
+      <text x="62" y="34">+8%</text>
+    </g>
+
+    <!-- 柱1：前三年年均 +5.89% -> y = 230 - 5.89*25 = 82.75 -->
+    <rect x="130" y="83" width="86" height="147" rx="4" fill="#0f9d6e"/>
+    <text x="173" y="74" font-size="13" font-weight="800" fill="#0f9d6e" text-anchor="middle">+5.89%</text>
+    <text x="173" y="252" font-size="12" fill="#4a5568" text-anchor="middle">激增前 3 年</text>
+    <text x="173" y="268" font-size="11" fill="#7a8699" text-anchor="middle">年均超额</text>
+
+    <!-- 柱2：激增前一年 +6.77% -> y = 230 - 6.77*25 = 60.75 -->
+    <rect x="290" y="61" width="86" height="169" rx="4" fill="#0f9d6e"/>
+    <text x="333" y="52" font-size="13" font-weight="800" fill="#0f9d6e" text-anchor="middle">+6.77%</text>
+    <text x="333" y="252" font-size="12" fill="#4a5568" text-anchor="middle">激增前 1 年</text>
+    <text x="333" y="268" font-size="11" fill="#7a8699" text-anchor="middle">表现最好</text>
+
+    <!-- 柱3：激增后一年，超额转负 —— 画一个向下的柱 -->
+    <rect x="450" y="230" width="86" height="46" rx="4" fill="#d64545"/>
+    <text x="493" y="222" font-size="13" font-weight="800" fill="#d64545" text-anchor="middle">转负</text>
+    <text x="493" y="252" font-size="12" fill="#4a5568" text-anchor="middle">激增后 1 年</text>
+    <text x="493" y="268" font-size="11" fill="#7a8699" text-anchor="middle">一半基金跑输</text>
+
+    <!-- 柱4：三年后仅 33% 跑赢 -->
+    <rect x="610" y="230" width="86" height="46" rx="4" fill="#d64545" opacity="0.55"/>
+    <text x="653" y="222" font-size="13" font-weight="800" fill="#d64545" text-anchor="middle">仅 33%</text>
+    <text x="653" y="252" font-size="12" fill="#4a5568" text-anchor="middle">激增后 3 年</text>
+    <text x="653" y="268" font-size="11" fill="#7a8699" text-anchor="middle">还能跑赢</text>
+
+    <!-- 衰减箭头 -->
+    <path d="M 228 90 Q 380 96 446 224" fill="none" stroke="#c47b00" stroke-width="2" stroke-dasharray="5 4"/>
+    <polygon points="446,224 440,212 452,214" fill="#c47b00"/>
+    <text x="330" y="150" font-size="12" font-weight="800" fill="#c47b00">钱一涌进来，优势就没了</text>
+  </svg>
+  <p class="figcap"><b>看这条向下的箭头。</b>一只基金在变成"爆款"之前，平均每年能比大盘多赚 5.89%；到它最火的那一年，多赚 6.77%——<b>这就是你在排行榜上看到它的原因</b>。<br>
+  但钱一涌进来，情况立刻反转：<b>激增后一年，有一半的基金超额收益直接变成负数</b>（跑输大盘）；三年后，只剩 33% 还能跑赢。<br>
+  <b>为什么？</b>两个原因叠加：① 规模突然变大，原来的赚钱方法装不下这么多钱（就像小炒锅硬塞 20 人份）；② 它之所以火，是因为重仓的赛道已经涨到高位，<b>你买进去的位置，正是别人获利离场的位置</b>。<br>
+  <b>所以"爆款"这两个字本身，就是一个减分项，不是加分项。</b></p>
+  <p class="figsrc">数据来源：晨星（Morningstar）近 20 年爆款基金研究，经搜狐财经 2025 年整理。样本为 3023 次规模激增事件。</p>
+</div>
+
+<div class="card bad">
+  <h4>数据：晨星统计 3023 次规模激增，一半基金一年内超额收益就消失了<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：晨星（Morningstar）近 20 年数据，2000 年—2025 年 6 月，经搜狐财经整理</div>
+  <ul class="check no">
+    <li>2000 年至 2025 年 6 月，全市场有 <b>1358 只</b>基金份额符合"爆款"标准，累计经历 <b>3023 次</b>规模激增。</li>
+    <li>爆款基金在规模激增前一年，平均跑赢市场 <b>6.77%</b>；前三年年均跑赢 5.89%——<b>也就是说，它们在被追捧之前确实很能打</b>。</li>
+    <li>但规模激增之后：<b>一年内，50% 的基金超额收益由正转负</b>；三年内，<b>只有 33% 的基金还能持续跑赢市场</b>，其余要么跑输、要么直接清盘。</li>
+    <li>典型案例：中欧医疗健康混合 A 在规模激增前三年超额收益超 30%，<b>激增后三年超额收益近乎归零</b>。</li>
+  </ul>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>不是这些基金经理突然变笨了，而是<b>钱太多，策略装不下</b>。原本靠精选 30 只小盘股赚钱的策略，突然要塞进 300 亿，只能去买大路货、被迫降低选股标准，优势就没了。</div>
+</div>
+
+<div class="tip">
+<b>"超额收益"是什么？</b>就是"比市场平均多赚的那部分"。市场涨 10%，你涨 15%，超额就是 5%。<b>超额由正转负</b> = 从"比市场强"变成"比市场差"。<br>
+<b>"策略容量"是什么？</b>一个赚钱方法最多能装多少钱。就像一个小炒锅，一次能炒 2 人份很好吃，硬塞 20 人份就炒糊了。
+</div>
+
+<h3>坑 2：追"年度冠军基"——冠军往往第二年就掉队</h3>
+
+<div class="card bad">
+  <h4>真实数据：每年都买"冠军基"，9 年下来比长期优选基金少赚 28 个百分点<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：中国基金报 / 蚂蚁基金数据，2025-09-19</div>
+  <p>两组对比，同样从 2019 年开始持有到今天：</p>
+  <ul class="check no">
+    <li>每年都买入当年"冠军基"并一直持有：收益率 <b>95.86%</b>，而且波动和回撤更大。</li>
+    <li>买入长期优选（金选）偏股基金并持有：收益率 <b>124.41%</b>。</li>
+  </ul>
+  <p>另外，2025 年（截至 9 月 12 日）沪深300 涨 15.2%，<b>八成主动权益基金跑赢大盘，年内平均收益 28.03%</b>——这说明"跑赢大盘"本身并不稀奇，<b>稀奇的是年年都跑赢</b>。</p>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>冠军是怎么来的？通常是<b>重仓押中了当年最火的赛道</b>。押中一次是运气，赛道反转时它跌得也最狠。你看到冠军时才买入，等于<b>在赛道最高点接盘</b>。</div>
+</div>
+
+<div class="figure">
+  <p class="fig-title">图 7：同样投 9 年，"追冠军"比"选长期好基"少赚多少</p>
+  <p class="fig-sub">2019 年起，两组策略各投一笔钱，一直持有到现在</p>
+  <div class="legend">
+    <span><i style="background:#d64545"></i>每年买当年"冠军基"</span>
+    <span><i style="background:#0f9d6e"></i>买长期优选（金选）偏股基金</span>
+  </div>
+  <svg viewBox="0 0 720 210" role="img" aria-label="追冠军基与长期优选基金9年累计收益对比条形图">
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="150" y1="20" x2="150" y2="170"/>
+      <line x1="270" y1="20" x2="270" y2="170"/>
+      <line x1="390" y1="20" x2="390" y2="170"/>
+      <line x1="510" y1="20" x2="510" y2="170"/>
+      <line x1="630" y1="20" x2="630" y2="170"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="middle">
+      <text x="150" y="188">0%</text>
+      <text x="270" y="188">30%</text>
+      <text x="390" y="188">60%</text>
+      <text x="510" y="188">90%</text>
+      <text x="630" y="188">120%</text>
+    </g>
+
+    <!-- 追冠军 95.86% -> 150 + 480*95.86/124.41 = 520 -->
+    <text x="142" y="62" font-size="13" fill="#1b2230" text-anchor="end" font-weight="700">追"冠军基"</text>
+    <rect x="150" y="44" width="370" height="30" rx="5" fill="#d64545"/>
+    <text x="512" y="65" font-size="14" font-weight="800" fill="#d64545" text-anchor="end">95.86%</text>
+
+    <!-- 长期优选 124.41% -> 满宽 630 -->
+    <text x="142" y="122" font-size="13" fill="#1b2230" text-anchor="end" font-weight="700">长期优选基金</text>
+    <rect x="150" y="104" width="480" height="30" rx="5" fill="#0f9d6e"/>
+    <text x="622" y="125" font-size="14" font-weight="800" fill="#0f9d6e" text-anchor="end">124.41%</text>
+
+    <!-- 差距标注 -->
+    <line x1="520" y1="74" x2="520" y2="104" stroke="#c47b00" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="530" y="94" font-size="12.5" font-weight="800" fill="#c47b00">少赚 28.55 个百分点</text>
+  </svg>
+  <p class="figcap"><b>反直觉的地方在这里：</b>追"冠军基"听起来是"选最强的"，结果 9 年下来反而<b>少赚了 28.55 个百分点</b>。<br>
+  <b>为什么最强的反而输？</b>因为"当年冠军"这个身份，是靠<b>押注单一赛道</b>换来的。押中那年它排第一，第二年赛道反转它就掉到后面；你每年都要重新追一个新的冠军，等于<b>每年都在最高点换一次车</b>，来回交学费。<br>
+  <b>而"长期优选"选的是"每年都不掉队"的基金</b>——单看某一年它可能排不进前十，但九年不翻车，复利就把差距拉开了。<br>
+  <b>记住这句话：排行榜第一名是"过去"的冠军，不是"未来"的冠军。</b></p>
+  <p class="figsrc">数据来源：中国基金报 / 蚂蚁基金，2025-09-19（基于 2.15 亿基民数据统计）。历史数据不代表未来收益。</p>
+</div>
+
+<div class="tip">
+<b>"冠军基"是什么？</b>当年收益排名第一的基金。<b>为什么不能追？</b>因为排名第一通常意味着"赌得最重"，第二年会怎样完全看那个赛道还灵不灵。买基金不是买彩票，<b>看的是"每年都不掉队"，不是"某年考第一"</b>。
+</div>
+
+<h3>坑 3：迷你基金——规模太小，随时可能被"清盘"</h3>
+
+<div class="card bad">
+  <h4>真实案例：工银中证消费龙头ETF——上市 5 天净流出 2 亿，规模从 2.53 亿跌到 2313 万<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：21 世纪经济报道，2024-03-19</div>
+  <p>这只 ETF 2023 年 10 月 19 日成立，规模 2.53 亿元；10 月 31 日上市，<b>上市才 5 个交易日就净流出超 2 亿元</b>，11 月 7 日净值规模降到 4433 万元。到 2024 年 1 月 14 日只剩 <b>2313 万元</b>，已经连续 48 个工作日低于 5000 万清盘线。</p>
+  <p>然后出现了很魔幻的一幕：1 月 15 日（第 49 天），<b>突然有大笔资金流入，规模跳到 5172 万，勉强超过红线</b>；第二天这笔"帮忙资金"就撤了，规模又跌回 2414 万。3 月 5 日又上演了一遍同样的操作。</p>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>规模小的基金有三个致命问题：① 随时可能清盘，<b>清盘时不管你亏没亏，基金直接卖掉、按净值退钱给你</b>，你连"等回本"的机会都没有；② 买卖的人少，你想卖可能卖不掉，或者卖出价吃亏；③ 基金公司维护成本高于收益，就会放弃它。</div>
+</div>
+
+<div class="card bad">
+  <h4>数据：2024 年 288 只基金清盘，1500 只规模低于 5000 万<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：澎湃新闻·澎湃号 / 新华财经·面包财经，2024-12-31；21 世纪经济报道，2024-03-19</div>
+  <ul class="check no">
+    <li>2024 年（截至 12 月 30 日）共有 <b>288 只</b>公募基金清盘，同比上升 10.77%。其中混合型 144 只、股票型 80 只，<b>股混型合计占七成以上</b>。</li>
+    <li>清盘数量前三的年份：2021 年 260 只、2022 年 234 只、2023 年 264 只——<b>连续三年超过 200 只</b>。</li>
+    <li>截至 2024 年 12 月 30 日，规模小于 5000 万元的"迷你基"还有约 <b>1500 只</b>，其中 50 余只是 2024 年才成立的新基金。</li>
+    <li>典型案例：<b>中银证券优势成长混合</b> 2023 年 5 月成立，2024 年 9 月 9 日清盘，清盘时单位净值只剩 <b>0.5190 元</b>，年内亏损 <b>34.55%</b>。它重仓半导体等科技成长股，没等到"9·24 行情"就触发了合同终止条款。</li>
+  </ul>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>注意最后这个案例的时间线——<b>它清盘后不到一个月，A 股就大涨了</b>。清盘意味着你被强制在最低点离场，后面的反弹跟你一点关系都没有。这是迷你基金最伤人的地方。</div>
+</div>
+
+<div class="figure">
+  <p class="fig-title">图 8：每年有多少基金被"清盘"？</p>
+  <p class="fig-sub">2021–2024 年公募基金清盘数量（只）</p>
+  <div class="legend">
+    <span><i style="background:#d64545"></i>清盘基金数量</span>
+    <span><i style="background:#7a8699"></i>2019–2020 年（牛市，每年不足 200 只）</span>
+  </div>
+  <svg viewBox="0 0 720 300" role="img" aria-label="2021至2024年公募基金清盘数量柱状图">
+    <line x1="70" y1="240" x2="700" y2="240" stroke="#c9d1de" stroke-width="1"/>
+    <line x1="70" y1="20" x2="70" y2="240" stroke="#c9d1de" stroke-width="1"/>
+    <g stroke="#eef1f6" stroke-width="1">
+      <line x1="70" y1="196" x2="700" y2="196"/>
+      <line x1="70" y1="152" x2="700" y2="152"/>
+      <line x1="70" y1="108" x2="700" y2="108"/>
+      <line x1="70" y1="64" x2="700" y2="64"/>
+      <line x1="70" y1="20" x2="700" y2="20"/>
+    </g>
+    <g font-size="11" fill="#7a8699" text-anchor="end">
+      <text x="62" y="244">0</text>
+      <text x="62" y="200">100</text>
+      <text x="62" y="156">200</text>
+      <text x="62" y="112">300</text>
+      <text x="62" y="68">400</text>
+      <text x="62" y="24">500</text>
+    </g>
+    <!-- 高度比例：500只 -> 220px，即 1只 = 0.44px -->
+    <!-- 2021: 260 -> 114.4 -->
+    <rect x="120" y="125.6" width="80" height="114.4" rx="4" fill="#d64545" opacity=".85"/>
+    <text x="160" y="117" font-size="14" font-weight="800" fill="#d64545" text-anchor="middle">260</text>
+    <text x="160" y="262" font-size="12.5" fill="#4a5568" text-anchor="middle">2021 年</text>
+    <!-- 2022: 234 -> 102.96 -->
+    <rect x="260" y="137" width="80" height="103" rx="4" fill="#d64545" opacity=".85"/>
+    <text x="300" y="128" font-size="14" font-weight="800" fill="#d64545" text-anchor="middle">234</text>
+    <text x="300" y="262" font-size="12.5" fill="#4a5568" text-anchor="middle">2022 年</text>
+    <!-- 2023: 264 -> 116.16 -->
+    <rect x="400" y="123.8" width="80" height="116.2" rx="4" fill="#d64545" opacity=".85"/>
+    <text x="440" y="115" font-size="14" font-weight="800" fill="#d64545" text-anchor="middle">264</text>
+    <text x="440" y="262" font-size="12.5" fill="#4a5568" text-anchor="middle">2023 年</text>
+    <!-- 2024: 288 -> 126.72 -->
+    <rect x="540" y="113.3" width="80" height="126.7" rx="4" fill="#d64545"/>
+    <text x="580" y="105" font-size="14" font-weight="800" fill="#d64545" text-anchor="middle">288</text>
+    <text x="580" y="262" font-size="12.5" fill="#4a5568" text-anchor="middle">2024 年</text>
+    <!-- 趋势箭头 -->
+    <path d="M160 100 Q 370 78 580 88" fill="none" stroke="#c47b00" stroke-width="2" stroke-dasharray="5 4"/>
+    <polygon points="580,88 570,82 572,94" fill="#c47b00"/>
+    <text x="370" y="72" font-size="12" font-weight="800" fill="#c47b00" text-anchor="middle">连续 4 年超过 200 只，还在上升</text>
+    <!-- 迷你基标注 -->
+    <text x="690" y="286" font-size="12" font-weight="800" fill="#d64545" text-anchor="end">另有约 1500 只"迷你基"（规模&lt;5000 万）随时可能被清盘</text>
+  </svg>
+  <p class="figcap"><b>这张图在说一件很朴素的事：清盘不是小概率事件。</b>2021 到 2024 年，每年都有 230–290 只基金被清盘，<b>四年加起来超过 1000 只</b>。而 2019、2020 年牛市时，这个数字还不到 200 只——<b>市场一差，小基金就先撑不住</b>。<br>
+  <b>更值得注意的是图底那行字：</b>2024 年底还有约 <b>1500 只</b>规模不足 5000 万的"迷你基"，它们正排在清盘的队伍里。<b>你随手买的一只"小众基金"，很可能就在这个名单上。</b><br>
+  <b>怎么避开？</b>买之前看一眼规模，<b>低于 2 亿的直接跳过</b>。这条规则能帮你躲掉图里这一整片红色的风险。</p>
+  <p class="figsrc">数据来源：澎湃新闻·新华财经·面包财经（2024-12-31，2024 年清盘统计）；21 世纪经济报道（2024-03-20，2021–2023 年清盘数量与迷你基数据）。</p>
+</div>
+
+<div class="tip">
+<b>"清盘"是什么？</b>不是"把你的钱吞了"，而是基金规模太小、或亏太多触发合同条款，<b>基金公司把基金解散，持仓全部卖掉，按当时的净值把钱退给你</b>。<br>
+听起来好像没损失？问题在于：<b>退钱的时间点由不得你选</b>。可能正好在最低点，你被迫"割在底部"，后面涨回来也跟你无关了。<br>
+<b>两个硬性红线：</b>普通基金"连续 50 个工作日资产净值低于 5000 万元"；发起式基金"成立 3 年后规模低于 2 亿元"。
+</div>
+
+<div class="tip">
+<b>"发起式基金"是什么？</b>基金公司自己先掏 1000 万把产品成立起来，先上车再找乘客。好处是发行容易，<b>代价是 3 年后如果规模还不到 2 亿元，就得清盘</b>。所以你看到"发起式"三个字，要特别留意它的规模。
+</div>
+
+<h3>坑 4：风格漂移——名字叫"消费"，钱却拿去买新能源</h3>
+
+<div class="card bad">
+  <h4>真实案例：鹏华消费领先混合——前六大重仓股全是光伏锂电，合计超 35%<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：界面新闻 / 面包财经，2022-08-22</div>
+  <p>这只基金合同写得很清楚：<b>投资于消费服务行业上市公司股票不低于非现金基金资产的 80%</b>。但 2022 年二季度末，它的<b>前六大重仓股全部是光伏、锂电行业股票，合计占基金资产净值超过 35%</b>。基金二季报里自己也写了："加仓了新能源上游资源品"。</p>
+  <p>短期看它确实赚了：2022 年 4 月 26 日到 8 月 18 日净值涨了 <b>35.12%</b>，跑赢基准 28 个百分点，同类排名 342/2256。</p>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>短期赚钱恰恰是陷阱。<b>你买"消费基金"是为了配一块消费资产，结果它偷偷变成了一只新能源基金</b>。你以为自己有 20% 消费 + 20% 科技，实际变成 40% 科技——风险全堆在一个篮子里，而且你自己毫不知情。等新能源跌的时候，你的"消费基金"跟着一起跌。</div>
+</div>
+
+<div class="card bad">
+  <h4>数据：15 只基金因"风格漂移"被不予评级，有健康主题基金重仓新能源<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：搜狐财经 / 经济参考报等公开报道</div>
+  <ul class="check no">
+    <li>有 <b>15 只基金因"风格漂移"被不予评级</b>，其中<b>有健康主题基金重仓新能源个股</b>。</li>
+    <li>另有报道称 <b>10 只基金被指"风格漂移"</b>，涉及交银施罗德、嘉实等公司；部分消费主题基金重仓科技股后净值大跌。</li>
+    <li>经济参考报的报道标题直接点明："名曰'消费'实傍'科技'，基金'风格漂移'为何'顽疾难除'"——说明这是行业长期存在的问题。</li>
+  </ul>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>"健康主题基金重仓新能源"是最典型的例子——<b>连主题都能漂移，说明合同里那句话约束力有限</b>。所以买主题基金前，一定要翻一下它最近四个季度的重仓股，看看到底在买什么。</div>
+</div>
+
+<div class="tip">
+<b>"风格漂移"是什么？</b>基金说好买 A，实际跑去买 B。就像你点了一份"清蒸鱼"，端上来是麻辣香锅——<b>菜可能更好吃，但不是你要的那道菜</b>。<br>
+<b>怎么查？</b>打开基金页面 → 看"重仓股"（一般显示前十大持仓）→ 对照基金名字和合同里的行业约定，看对不对得上。连续几个季度都对不上，就是漂移。
+</div>
+
+<h3>坑 5：换人之后业绩变脸——你买的其实是"那个人"，不是那只基金</h3>
+
+<div class="card bad">
+  <h4>真实案例：老经理离职、新人接手，37 只基金跌幅超 40%<span class="badge bad">坏</span></h4>
+  <div class="meta">来源：界面新闻，Wind 数据，2015-08-31</div>
+  <p>2015 年截至 8 月 30 日，共有 <b>246 位基金经理离职</b>。界面新闻统计发现，<b>人事变动后亏损在 40% 以上的权益类基金有 37 只</b>，华安基金 4 只上榜最多。几个具体例子：</p>
+  <ul class="check no">
+    <li><b>泰达宏利成长混合</b>：12 年历史的老基金，接任经理周琦凯此前累计从业时间只有 <b>108 天</b>，5 月 14 日接任，到 8 月任职回报 <b>-43.56%</b>。</li>
+    <li><b>大摩多因子策略混合</b>：接任经理杨雨龙上任 <b>63 天亏 40.43%</b>。</li>
+    <li><b>天治品质优选</b>：两名老经理同时离职，此前只有基金经理助理经验的曾海直接顶上，任职回报 <b>-49.63%</b>。</li>
+    <li><b>东方睿鑫热点挖掘、东方新兴成长</b>：原经理离职后由三位 4 月才上任、此前无公募管理经验的新人接手，任职回报分别为 <b>-47.85%</b> 和 <b>-43.08%</b>。</li>
+  </ul>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>这里当然有大盘下跌的因素（2015 年 6 月股灾），但<b>把五星老基金交给上任 108 天的新人，本身就是巨大风险</b>。你看到的历史业绩是"前任"做的，接手的却是另一个人——<b>你买的那份"过往业绩"，已经不属于现在管钱的人了</b>。</div>
+</div>
+
+<div class="tip">
+<b>为什么主动基金换人影响这么大？</b>因为主动基金赚不赚钱，几乎全看经理的判断。换了人，等于<b>换了一套大脑</b>。<br>
+<b>指数基金为什么不怕换人？</b>因为它不需要判断，只需要照着指数抄作业。谁管都一样——<b>这就是"抗人祸"</b>。<br>
+<b>怎么应对？</b>买主动基金前，先看"现任基金经理任职年限"和"他管理这只基金以来的业绩"，而不是基金的总历史业绩。基金换人后，把它当成一只新基金重新评估。
+</div>
+
+<h3>坑 6：只看"近一年收益率排行榜"选基金</h3>
+
+<div class="card bad">
+  <h4>为什么排行榜是最差的筛选工具<span class="badge bad">坏</span></h4>
+  <div class="meta">综合自上述晨星、蚂蚁基金、新浪财经数据</div>
+  <ul class="check no">
+    <li>晨星数据：爆款基金在<b>被追捧之前</b>一年平均跑赢市场 6.77%——<b>也就是说，你看到排行榜时，好日子往往已经过去了</b>。</li>
+    <li>规模激增后一年内，<b>50% 的基金超额收益由正转负</b>。</li>
+    <li>追"年度冠军基"9 年，收益 95.86%；买长期优选基金 9 年，收益 124.41%。<b>追热点反而少赚近 30 个百分点。</b></li>
+    <li>反过来看，那 3 只"连续 9 年跑赢沪深300"的基金，<b>没有一只是靠某一年暴涨上榜的</b>，靠的是每年都不掉队。</li>
+  </ul>
+  <div class="why bad-why"><b>为什么这是"坏"：</b>排行榜是<b>后视镜</b>。它告诉你"过去一年谁涨得最多"，但基金的钱是往后赚的。<b>用后视镜开车，一定会撞墙。</b></div>
+</div>
+
+<h2 id="s4"><span class="num">04</span>一张表看完：好 vs 坏</h2>
+<p class="lead">把上面的内容压缩成一张对照表。左边是值得考虑的，右边是要躲开的。</p>
+
+<div class="tablewrap">
+<table>
+  <thead>
+    <tr><th style="width:16%">看什么</th><th style="width:42%">✅ 好基金的样子</th><th style="width:42%">❌ 坏基金的样子</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>费率</b></td>
+      <td>指数基金管理费 <b>0.15%</b>、托管费 <b>0.05%</b>（2024 年 11 月起多家大公司已降到这一档）</td>
+      <td>同类产品还收 1.2%～1.5% 管理费，且说不清多收的钱换来了什么</td>
+    </tr>
+    <tr>
+      <td><b>业绩</b></td>
+      <td>看 <b>3 年、5 年、连续多年</b>是否稳定跑赢基准</td>
+      <td>只看近 1 年、近 3 个月排行榜第一名</td>
+    </tr>
+    <tr>
+      <td><b>规模</b></td>
+      <td>指数基金：越大越好（几百亿，流动性好、不会清盘）<br>主动基金：适中（几十亿），策略装得下</td>
+      <td>低于 5000 万（迷你基，随时清盘）<br>或突然从 10 亿暴涨到 300 亿（策略装不下）</td>
+    </tr>
+    <tr>
+      <td><b>风格</b></td>
+      <td>名字叫消费就买消费，连续 4 个季度重仓股对得上</td>
+      <td>叫"消费"重仓新能源，叫"健康"重仓锂电</td>
+    </tr>
+    <tr>
+      <td><b>靠谁</b></td>
+      <td>指数基金：不依赖人；主动基金：有团队、有制度，经理任职年限长</td>
+      <td>全靠一个明星经理，经理一走业绩就崩</td>
+    </tr>
+    <tr>
+      <td><b>怎么买</b></td>
+      <td>分批买、定投、股债搭配，长期拿住</td>
+      <td>看到热搜/朋友赚钱就一次性重仓冲进去</td>
+    </tr>
+    <tr>
+      <td><b>宣传口径</b></td>
+      <td>主动提示风险，讲长期，讲波动</td>
+      <td>"稳赚""年化 20%""限额抢购""最后一天"</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card good" style="margin-top:22px">
+  <h4>一个真实的好例子：ETF 降费到底省了多少钱<span class="badge good">好</span></h4>
+  <div class="meta">来源：新浪财经，2024-11-19；证券时报</div>
+  <p>2024 年 11 月 19 日晚，华泰柏瑞、华夏、易方达、南方、嘉实等多家公司同时公告降费。以华泰柏瑞沪深300ETF 为例：<b>管理费从 0.50% 降到 0.15%，托管费从 0.10% 降到 0.05%</b>，全部降到指数基金的最低一档费率。华夏一次调了 6 只，易方达调了 8 只，南方调了 9 只。</p>
+  <p><b>算笔账：</b>持有 10 万元，费率从 0.60% 降到 0.20%，<b>一年省 400 元</b>；持有 10 年，光费率就省下 4000 元，而且这笔钱本来还会继续复利。</p>
+  <div class="why"><b>为什么这是"好"：</b>费率是<b>唯一确定会发生</b>的成本——你赚不赚钱它都照扣。所以"同样的东西，选便宜的那个"是普通人少数能确定做对的事。</div>
+</div>
+
+<div class="tip">
+<b>"托管费"是什么？</b>银行帮你保管这笔钱、监督基金公司不乱花，收的保管费。和"管理费"一样，按年从基金资产里扣。<br>
+<b>为什么费率这么重要？</b>因为收益不确定，但费率是确定的。市场平均一年赚 8%，你被扣 1.5% 就只剩 6.5%，<b>差不多被拿走了五分之一</b>。
+</div>
+
+<h2 id="s5"><span class="num">05</span>比"选基金"更重要的事：别乱操作</h2>
+<p class="lead">这一节可能是全文最值钱的部分。真实数据显示，<b>同一批基金，不同的人买，结果差很多</b>。</p>
+
+<div class="card neutral">
+  <h4>数据：2.15 亿基民里，八成权益基民盈利，但收益率只有 12%<span class="badge mid">关键</span></h4>
+  <div class="meta">来源：中国基金报 / 蚂蚁基金数据，2025-09-19</div>
+  <p>2025 年（截至 9 月 12 日），沪深300 涨 15.2%，<b>八成主动权益基金跑赢大盘，年内平均收益 28.03%</b>。但同期平台上<b>超八成投资权益基金的基民实现盈利，平均收益率只有 12%</b>。</p>
+  <div class="why"><b>注意这个落差：基金平均赚 28%，基民平均只赚 12%。</b>差的 16 个百分点去哪了？答案在下面——<b>追涨杀跌、频繁买卖、拿不住</b>。基金赚的钱，被基民自己的操作亏掉了。</div>
+</div>
+
+<div class="card neutral">
+  <h4>数据：三种行为能实打实提高盈利概率<span class="badge mid">关键</span></h4>
+  <div class="meta">来源：中国基金报 / 蚂蚁基金数据，2025-09-19</div>
+  <ul class="check yes">
+    <li><b>分散配置（股债搭配）</b>：盈利概率比只买单一资产高 <b>6%</b>。</li>
+    <li><b>坚持定投</b>：盈利概率高 <b>17%</b>。</li>
+    <li><b>市场低位补仓</b>：盈利概率高 <b>18%</b>。</li>
+    <li><b>优选产品</b>：持有的"金选"偏股基金，正收益概率比非金选高 <b>17%</b>，持仓收益率高 <b>7.8%</b>。</li>
+  </ul>
+  <div class="why"><b>结论：</b>选对基金有用（+17%），但<b>行为正确的效果同样大</b>。而且行为是你自己能控制的，市场涨跌不是。</div>
+</div>
+
+<div class="card neutral">
+  <h4>数据：整个公募基金行业 25 年累计给基民赚了 4.68 万亿<span class="badge mid">背景</span></h4>
+  <div class="meta">来源：中国银河证券基金研究中心，1998 年—2023 年上半年</div>
+  <p>1998 年以来，公募基金产品累计利润总额 <b>46846.62 亿元</b>（约 4.68 万亿）。这是全体基金投资者在所有时间里的整体收益。</p>
+  <div class="why"><b>这说明什么：</b><b>基金作为一个整体是赚钱的</b>，不是骗局。问题从来不在"基金能不能赚钱"，而在<b>"你买的那只、你买的方式、你拿的时长"</b>。所以别被"基金都是坑"的说法吓到，也别被"基金稳赚"忽悠——<b>关键在方法</b>。</div>
+</div>
+
+<div class="tip">
+<b>"利润"和"净值增长率"有什么区别？</b>净值增长率是"每份涨了百分之几"，跟你投多少钱无关；利润是"一共赚了多少钱"，跟规模有关。1 亿的基金涨 10% 赚 1000 万，100 亿的基金涨 10% 赚 10 亿——<b>增长率一样，利润差 100 倍</b>。
+</div>
+
+<h2 id="s6"><span class="num">06</span>术语小抄</h2>
+<p class="lead">看不懂随时翻这里。按"你会遇到的顺序"排，不是按字母。</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th style="width:22%">术语</th><th>一句人话解释</th></tr></thead>
+  <tbody>
+    <tr><td><b>基金</b></td><td>很多人把钱凑到一个池子里，交给专业的人去买股票债券。你买的是池子里的一小份。</td></tr>
+    <tr><td><b>净值</b></td><td>这个池子"每一份值多少钱"。净值 1.5 元 = 你当初 1 元买的一份，现在值 1.5 元。</td></tr>
+    <tr><td><b>指数</b></td><td>一篮子股票的加权平均价格，用来代表某一片市场。沪深300 = A 股最大的 300 家公司。</td></tr>
+    <tr><td><b>指数基金</b></td><td>不猜哪只股票好，直接照着指数成分股按比例全买一遍。也叫被动基金。</td></tr>
+    <tr><td><b>主动基金</b></td><td>基金经理自己研究、自己挑股票，目标是比市场平均赚得多。</td></tr>
+    <tr><td><b>ETF</b></td><td>一种能在股票软件里像股票一样随时买卖的指数基金。比普通场外基金灵活。</td></tr>
+    <tr><td><b>联接基金</b></td><td>给没有股票账户的人准备的"代购版 ETF"——它去买对应的 ETF，你在基金 App 就能买。</td></tr>
+    <tr><td><b>管理费</b></td><td>基金公司每年按比例从你的钱里扣的服务费。赚不赚钱都扣。</td></tr>
+    <tr><td><b>托管费</b></td><td>银行帮你保管这笔钱、监督基金公司不乱花，收的保管费。也按年扣。</td></tr>
+    <tr><td><b>费率</b></td><td>管理费 + 托管费等的总和。指数基金最低一档是 0.15% + 0.05% = 0.20%。</td></tr>
+    <tr><td><b>申购 / 赎回</b></td><td>买入 / 卖出。申购费是买入时的手续费，赎回费是卖出时的（通常持有越久越便宜）。</td></tr>
+    <tr><td><b>规模</b></td><td>这只基金一共有多少钱在里面。低于 5000 万就有清盘风险。</td></tr>
+    <tr><td><b>清盘</b></td><td>基金解散，持仓全部卖掉，按当时净值把钱退给你。<b>时间点由不得你选</b>。</td></tr>
+    <tr><td><b>迷你基金</b></td><td>规模低于 5000 万元的基金。随时可能清盘。</td></tr>
+    <tr><td><b>发起式基金</b></td><td>基金公司自己先掏 1000 万成立的产品。3 年后规模不到 2 亿就要清盘。</td></tr>
+    <tr><td><b>基准</b></td><td>基金给自己定的"及格线"。比如沪深300 指数，跑赢它才算及格。</td></tr>
+    <tr><td><b>超额收益</b></td><td>比基准多赚的那部分。基准涨 10%，你涨 15%，超额就是 5%。</td></tr>
+    <tr><td><b>回撤 / 最大回撤</b></td><td>从最高点跌到最低点，最多跌了多少。跌 24% = 10 万一度变 7.6 万。</td></tr>
+    <tr><td><b>波动</b></td><td>涨跌的剧烈程度。波动大 = 坐过山车，容易拿不住。</td></tr>
+    <tr><td><b>夏普比率</b></td><td>"性价比"指标：每承担一份波动，换来多少收益。越高越划算。</td></tr>
+    <tr><td><b>跟踪误差</b></td><td>指数基金和它要跟的指数，偏离了多少。越小说明抄作业抄得越准。合同里一般写"年化跟踪误差不超过 2%"或"0.5%"。</td></tr>
+    <tr><td><b>风格漂移</b></td><td>说好买 A，实际跑去买 B。叫"消费"却重仓新能源就是典型。</td></tr>
+    <tr><td><b>重仓股</b></td><td>基金买得最多的那几只股票，一般披露前十大。看这个能知道它到底在买什么。</td></tr>
+    <tr><td><b>换手率</b></td><td>一年内把持仓换了多少遍。换手率低 = 买了就拿着，不折腾。</td></tr>
+    <tr><td><b>定投</b></td><td>每月固定日期买固定金额，不管涨跌都买。跌时自动买得多，长期摊平成本。</td></tr>
+    <tr><td><b>股债配置</b></td><td>一部分钱买股票基金、一部分买债券基金。股票涨得猛但跌得狠，债券稳，搭配着拿得住。</td></tr>
+    <tr><td><b>流动性</b></td><td>能不能马上换成钱。流动性好 = 随时能卖、价格公道。</td></tr>
+    <tr><td><b>策略容量</b></td><td>一个赚钱方法最多能装多少钱。装太多就炒糊了。</td></tr>
+    <tr><td><b>冠军基</b></td><td>当年收益排名第一的基金。通常靠重仓押中当年最火赛道，反转时跌得也最狠。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="s7"><span class="num">07</span>给新手的 8 条落地建议</h2>
+<p class="lead">如果你只想记住一段话，就记这一段。</p>
+
+<div class="final">
+  <h3>照这个顺序做，能躲掉 90% 的坑</h3>
+  <ol>
+    <li><b>先想清楚这笔钱几年不用。</b>三年内要用的钱，别放股票基金——它可能正好在你用钱时跌着。</li>
+    <li><b>大部分仓位放低费率宽基指数基金。</b>沪深300、中证500 这类，管理费 0.15% + 托管费 0.05% 那一档。这是普通人最不容易做错的选择。</li>
+    <li><b>想买主动基金，只看"3 年以上、每年都不掉队"的，不看排行榜第一。</b>连续 9 年跑赢沪深300 的全市场只有 3 只，说明这件事极难——所以别指望自己能挑中下一只。</li>
+    <li><b>买之前翻两个东西：规模、重仓股。</b>规模低于 2 亿的直接跳过（清盘风险）；重仓股和基金名字对不上的，也跳过（风格漂移）。</li>
+    <li><b>看到"爆款""一日售罄""限额抢购"就冷静。</b>晨星数据：规模激增后一年内，一半基金的超额收益就没了。</li>
+    <li><b>用定投代替"一次性重仓"。</b>数据显示定投能提高 17% 的盈利概率，低位补仓能提高 18%。</li>
+    <li><b>配一点债券基金。</b>"20% 股票 + 80% 债券"的组合，收益和沪深300 相近，但最大回撤只有 5% 对 24%。少跌，才拿得住。</li>
+    <li><b>基金换人了，当成新基金重新评估。</b>你买的历史业绩是前任做的，不代表现在管钱的人。</li>
+  </ol>
+</div>
+
+<div class="disc">
+  <p><b>关于本文的数据来源与时效</b></p>
+  <p>文中所有数字均来自公开报道，来源已标注在每张卡片下方，主要包括：新浪财经（2024-11-19 ETF 降费、2025-01-06 连续 9 年跑赢沪深300 统计）、中国基金报 / 蚂蚁基金（2025-09-19，2.15 亿基民数据）、澎湃新闻·新华财经·面包财经（2024-12-31，2024 年清盘统计）、21 世纪经济报道（2024-03-19，迷你基金与清盘规则）、界面新闻（2022-08-22 风格漂移、2015-08-31 基金经理变更）、网易财经 / 证券时报（2022 年爆款基金回本）、晨星 Morningstar（近 20 年爆款基金研究，经搜狐财经整理）、中国银河证券基金研究中心（1998—2023 上半年累计利润）。</p>
+  <p>数据反映的是报道发布时的情况，市场会变化，具体产品的费率和规模请以基金公司最新公告和销售平台页面为准。文中提到的具体基金名称仅用于说明现象，<b>不构成任何买入或卖出建议</b>。投资有风险，决策请自己承担。</p>
+</div>
+
+</div>
+</body>
+</html>
