@@ -144,6 +144,28 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sa
 .sc .pass b,.sc .fail b{font-weight:800}
 .sc .say{font-size:14.5px; color:var(--ink2); background:#fafbfd; border-radius:8px; padding:10px 13px; margin-top:10px}
 .sc .say b{color:var(--ink)}
+
+/* ---- 09 / 10 节新增样式 ---- */
+.pick{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:14px 0}
+.pick h4{margin:0 0 8px; font-size:16px; display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.pick h4 .tag{flex:none; font-size:12px; font-weight:800; padding:2px 9px; border-radius:20px; background:var(--accent); color:#fff}
+.pick h4 .tag.alt{background:var(--ink3)}
+.pick .why2{font-size:14px; color:var(--ink2); margin:6px 0 0}
+.pick .why2 b{color:var(--ink)}
+.star{color:#e8a33d; font-weight:800; letter-spacing:1px}
+.flow{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0}
+.flow .fs{flex:1 1 170px; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:10px; padding:13px 15px}
+.flow .fs .n{display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; font-weight:800; align-items:center; justify-content:center; margin-bottom:6px}
+.flow .fs b{display:block; font-size:14.5px; margin-bottom:5px}
+.flow .fs p{margin:0; font-size:13px; color:var(--ink2); line-height:1.6}
+.warn{background:#fff8e8; border:1px solid #f0d9a8; border-left:5px solid #e8a33d; border-radius:10px; padding:14px 18px; margin:16px 0; font-size:14.5px; color:#6b4c12}
+.warn b{color:#8a5a00}
+.ratio{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0}
+.ratio .rb{flex:1 1 200px; border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--card)}
+.ratio .rb .t{font-size:14px; font-weight:800; margin-bottom:4px}
+.ratio .rb .d{font-size:13px; color:var(--ink3); margin-bottom:8px}
+.ratio .rb .b{font-size:13.5px; color:var(--ink2); line-height:1.75}
+.ratio .rb .b b{color:var(--accent)}
 @media(max-width:640px){
   header.hero h1{font-size:25px}
   .toc ol{columns:1}
@@ -176,6 +198,8 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sa
     <li><a href="#s6">术语小抄（看不懂就翻这里）</a></li>
     <li><a href="#s7">给新手的 8 条落地建议</a></li>
     <li><a href="#s8">手把手：一只基金，5 分钟怎么过筛</a></li>
+    <li><a href="#s9">具体名单：哪些基金值得放进候选池</a></li>
+    <li><a href="#s10">从开户到卖出：全流程实操</a></li>
   </ol>
 </div>
 
@@ -1185,8 +1209,275 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sa
   <div class="why"><b>一句话总结：</b>你不需要「选出最好的」，你只需要「不选明显错的」。前者靠运气，后者靠流程——而流程是可以重复的。</div>
 </div>
 
+<h2 id="s9"><span class="num">09</span>具体名单：哪些产品真的可以放进候选池</h2>
+<p class="lead">上一节讲的是「怎么排除」，这一节给的是「排除完之后，剩下哪些」。<b>这是一份候选池清单，不是买入指令。</b></p>
+
+<div class="tip">
+<b>先读这三句，再往下看表。</b><br>
+① 下面每个代码都能在天天基金、上交所/深交所官网上查到，费率与规模都是公开信息；<br>
+② 表里所有数字都标了<b>数据截止日</b>，规模每天都在变，下单前请自己再核一遍；<br>
+③ <b>本文不构成投资建议。</b>买什么取决于你的钱多久不用、能承受多大回撤——这两件事只有你自己知道。
+</div>
+
+<h3>9.1 底仓：沪深300 ETF（A 股大盘，最经典的「一个篮子买下全市场最大 300 家」）</h3>
+<p>同一指数下，30 只 ETF 买的是<b>一模一样的股票</b>，涨跌几乎一致。真正的差别只在三件事：<b>费率、规模、成交活跃度</b>。而这三件事的差距大得离谱——管理费从 0.15% 到 0.80% 差 5.3 倍，日均成交从 78 亿到 0.007 亿差了 1 万多倍。</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>代码</th><th>名称</th><th>管理费+托管费</th><th>规模</th><th>日均成交</th><th>跟踪误差</th><th>成立</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>510300</b></td><td>华泰柏瑞沪深300ETF</td><td class="g">0.15% + 0.05%</td><td class="g">约 2315 亿</td><td class="g">78.1 亿</td><td class="g">0.38%</td><td>2012-05-04</td></tr>
+    <tr><td><b>510310</b></td><td>易方达沪深300ETF</td><td class="g">0.15% + 0.05%</td><td>约 1271 亿</td><td>24.1 亿</td><td class="g">0.37%</td><td>2013-03-06</td></tr>
+    <tr><td><b>510330</b></td><td>华夏沪深300ETF</td><td class="g">0.15% + 0.05%</td><td>约 1022 亿</td><td>25.1 亿</td><td>0.45%</td><td>2012-12-25</td></tr>
+    <tr><td>159919</td><td>嘉实沪深300ETF</td><td class="g">0.15% + 0.05%</td><td>约 928 亿</td><td>28.9 亿</td><td>0.68%</td><td>2012-05-07</td></tr>
+    <tr><td>515330</td><td>天弘沪深300ETF</td><td class="b">0.50%</td><td>约 121 亿</td><td class="b">1.28 亿</td><td class="b">1.22%</td><td>2019-12-05</td></tr>
+    <tr><td>510360</td><td>广发沪深300ETF</td><td class="b">0.50%</td><td>约 49 亿</td><td class="b">1.57 亿</td><td>0.57%</td><td>2015-08-20</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">数据来源：大波浪数据（yyqyx.com）沪深300 ETF 横向对比，行情日 2026-12-01；规模＝份额×收盘价。费率另经天天基金 f10 页面核对（510300：管理费 0.15%、托管费 0.05%）。</p>
+
+<div class="card good">
+  <h4>怎么在这三只里挑<span class="badge good">结论</span></h4>
+  <p><b>要买大额、以后可能随时进出 → 510300。</b>规模 2300 亿以上，日均成交 78 亿，是上交所沪深300 期权合约的指定现货标的，还支持融资融券。流动性最好意味着你买卖时「滑点」最小——想卖的时候一定有人接。</p>
+  <p><b>只想安安静静长期拿着 → 510310。</b>跟踪误差 0.37%，是这几只里跟得最紧的，费率同样是 0.15%+0.05% 的最低档。规模 1200 亿也足够大，不用担心清盘。</p>
+  <p><b>不要因为「名字熟」就买 515330。</b>它收 0.50% 管理费，是 510300 的 3 倍多，规模却只有 120 亿、日均成交 1.28 亿。跟踪的是同一个指数，多付的钱没有任何对应回报。</p>
+  <div class="why"><b>一句话：</b>同一个指数，选费率最低 + 规模最大 + 成交最活跃的那只。三个条件通常指向同一只——这就是「赢家通吃」。</div>
+</div>
+
+<h3>9.2 进阶：中证 A500 ETF（行业更均衡的「新一代宽基」）</h3>
+<p>沪深300 是按市值排的，金融、白酒权重偏高。中证 A500 是 2024 年才出的新指数，从各行业里挑龙头，<b>行业分布更均匀</b>，更接近「中国经济的全貌」。2025 年末它的总规模首次突破 3000 亿，头部 8 只都超过 100 亿，费率清一色 0.15%。</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>代码</th><th>名称</th><th>规模</th><th>特点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>563360</b></td><td>华泰柏瑞中证A500ETF</td><td class="g">约 467.7 亿（第一）</td><td>规模居首，费率 0.15%，头部流动性</td></tr>
+    <tr><td><b>512050</b></td><td>华夏中证A500ETF</td><td>约 265.5 亿</td><td>场内成交活跃度同类前列，适合场内操作</td></tr>
+    <tr><td><b>563800</b></td><td>广发中证A500ETF</td><td>约 152.6 亿</td><td>场外联接布局好，适合小额分批定投</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">数据来源：中国证券报（2025-12-29，A500 ETF 总规模首破 3000 亿）、东方财富（2025-12-26，规模超 100 亿共 8 只，华泰柏瑞 467.71 亿居首）、investorscn（2026-06-26，五只主流产品对比）。</p>
+
+<div class="tip">
+<b>沪深300 和 A500 要不要都买？</b>没必要都买。两者重合度不低，选一个当底仓就够了。<b>想更「经典」选沪深300，想更「均衡」选 A500。</b>两个都买只是把同一笔钱拆成两份，并不会更分散。
+</div>
+
+<h3>9.3 压舱石：纯债基金（用来降低整体波动，不是用来发财的）</h3>
+<p>债基的作用是「跌的时候少跌」。行业参考中位数：<b>中短债年化约 2.32%，长债约 3.24%</b>。看到有人跟你说某只债基年化 8%，先怀疑他是不是偷偷买了股票。</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>基金</th><th>类型</th><th>规模</th><th>关键数据</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>鹏华丰享</b></td><td>中长期纯债</td><td class="g">超 275 亿</td><td>近七年净值增长 39.22%，银河中长期纯债 A 类排名 <b>7/261</b>（截至 2025.6.30）</td></tr>
+    <tr><td><b>建信鑫享短债 A</b></td><td>短期纯债</td><td>39.36 亿</td><td>济安评级 ★★★★★，盈利能力与稳定性双优（截至 2025.12.31）</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">数据来源：中国基金报（银河证券中长期业绩榜，2025 年二季度末）、搜狐财经（2026 纯债基金盘点，济安评级，2025-12-31）。</p>
+
+<h3>9.4 三档组合：把上面的东西拼起来</h3>
+<p>单只基金没有意义，<b>组合才有</b>。同样几只产品，比例不同，你晚上能不能睡着完全不同。下面三档按「你能忍受多大回撤」来分：</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>档位</th><th>能忍的回撤</th><th>沪深300</th><th>中证A500</th><th>纯债</th><th>大致预期</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>保守型</b></td><td>约 10%</td><td>30%</td><td>—</td><td class="g">70%</td><td>波动小，长期收益也低</td></tr>
+    <tr><td><b>平衡型</b></td><td>约 15–20%</td><td class="g">40%</td><td>20%</td><td>40%</td><td>多数人的默认选项</td></tr>
+    <tr><td><b>进取型</b></td><td>约 30–35%</td><td class="g">50%</td><td>30%</td><td>20%</td><td>牛市赚得多，熊市也真的疼</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card neutral">
+  <h4>一个具体到代码的「平衡型」示例<span class="badge mid">仅示范结构</span></h4>
+  <p><b>510300（华泰柏瑞沪深300ETF）40% ＋ 563360（华泰柏瑞中证A500ETF）20% ＋ 鹏华丰享 40%</b></p>
+  <p>这不是「最优解」，只是把上一节的原则落成一个能下单的样子：<b>低费率宽基打底 + 债基压波动</b>。你可以把沪深300 换成 510310，把 A500 换成 512050，效果差别很小——<b>结构对了，具体哪只差不了太多；结构错了，选到最好的那只也救不了你。</b></p>
+  <div class="why"><b>为什么要有债基？</b>因为决定你长期收益的，往往不是「涨的时候涨多少」，而是「跌的时候你有没有割肉」。债基把整体波动压下来，你才更可能拿得住股票那部分。</div>
+</div>
+
+<h3>9.5 反过来看：这三类直接划掉</h3>
+<div class="screen">
+  <div class="sc">
+    <h4><span class="no">✕</span>规模小于 2 亿的 ETF</h4>
+    <p class="rule">为什么划掉：成交太清淡，你买进卖出的<b>滑点</b>能吃掉好几年省下的费率。</p>
+    <p class="fail"><b>实例：</b>方正富邦沪深300ETF（515360）日均成交 0.007 亿（70 万），跟踪误差 2.24%——同组最差。你想卖 100 万，可能直接把价格砸下去。</p>
+    <div class="say"><b>白话：</b>菜市场只有一个摊位卖这个菜，你想买一大筐，摊主只能现涨价。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">✕</span>管理费 0.5% 以上的宽基 ETF</h4>
+    <p class="rule">为什么划掉：跟踪同一个指数，凭什么多收你 3 倍钱？</p>
+    <p class="fail"><b>实例：</b>天弘 515330 收 0.50%，而 510300 只收 0.15%。按 10 万本金算，一年白多付 350 元，30 年复利下来是六位数。</p>
+    <div class="say"><b>白话：</b>两家店卖一模一样的矿泉水，一家 2 块一家 6 块，没有理由买 6 块那家。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">✕</span>把「增强」当宽基买</h4>
+    <p class="rule">为什么划掉：增强策略是<b>主动管理</b>，不以复制指数为目标，跟踪误差天然 3%–5%。</p>
+    <p class="fail"><b>实例：</b>国泰沪深300增强策略ETF（561300）跟踪误差 3.56%，年化偏离 +12.81%——可能大幅跑赢，也可能大幅跑输，性质和你以为的「买大盘」完全不同。</p>
+    <div class="say"><b>白话：</b>你以为点的是「白开水」，端上来是「气泡水」——不是不能喝，但别拿它当白开水天天灌。</div>
+  </div>
+</div>
+
+<h2 id="s10"><span class="num">10</span>开户、买入、卖出：从 0 到第一笔，全流程</h2>
+<p class="lead">看懂基金和真买到基金，中间隔着「开户」这道坎。这一节把两条路都走一遍：<b>场内（要股票账户）</b>和<b>场外（支付宝就能买）</b>。</p>
+
+<div class="tip">
+<b>先做这个决定：场内还是场外？</b><br>
+<b>场内</b>＝在股票交易所买卖，像买股票一样，需要<b>证券账户</b>（券商 App）。费率最低、买卖即时成交，但必须手动按 100 份一手来买，且要自己盯价格。<br>
+<b>场外</b>＝在银行/支付宝/天天基金申购，需要的是<b>基金账户</b>（很多平台开户只要 1 分钟）。可以按金额买（比如 100 元），支持自动定投，但申赎有手续费、到账慢（T+1 到 T+7）。<br>
+<b>新手最省事的路径：</b>场外买「ETF 联接基金」或直接买场外指数基金，先把流程走通；等熟悉了再考虑开证券账户买场内 ETF。
+</div>
+
+<h3>10.1 路线 A：场外买入（不需要股票账户，最适合第一步）</h3>
+
+<div class="screen">
+  <div class="sc">
+    <h4><span class="no">1</span>选平台并完成实名</h4>
+    <p class="where">在哪做：支付宝「理财」→ 基金；或天天基金 App；或银行 App；或券商 App 的场外基金入口</p>
+    <p class="rule">要做的事：<b>① 身份证实名认证；② 绑定一张本人银行卡；③ 做风险测评问卷</b>（约 10 题，决定你能买什么风险等级的产品）。</p>
+    <p class="pass"><b>要点：</b>测评如实填。填「能承受高波动」才能买股票基金；不想麻烦就先按实际承受力填，买债基也够用。</p>
+    <div class="say"><b>白话：</b>这一步相当于「办借书证」——证明你是你，且知道自己要借什么书。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">2</span>搜索基金代码，看清三个数字</h4>
+    <p class="where">位置：App 搜索框输入代码（如 460300、006131）</p>
+    <p class="rule">下单前必看：<b>① 管理费+托管费（每年从净值里扣）；② 申购费率（买入时收，通常打 1 折）；③ 规模（别买 &lt;2 亿的）</b>。</p>
+    <p class="fail"><b>坑：</b>很多平台默认展示「近一年涨幅」，排在最前面的常是刚暴涨过的行业基金。<b>别看排行榜，直接搜代码。</b></p>
+    <div class="say"><b>白话：</b>进超市直接走到货架拿你要的那瓶，别在促销堆头前被「买二送一」带走。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">3</span>分清 A 类和 C 类，再决定买哪个</h4>
+    <p class="where">位置：基金名称后面的小字母，如「XX 联接 A」「XX 联接 C」</p>
+    <p class="rule">规则：<b>A 类收申购费、不收销售服务费 → 适合持有 1 年以上；C 类免申购费、但每天收销售服务费 → 适合持有几个月以内。</b></p>
+    <p class="pass"><b>例：</b>510300 对应的场外联接是 <b>A 类 460300 / C 类 006131</b>。打算长期定投 → 460300；只想放半年试试 → 006131。</p>
+    <div class="say"><b>白话：</b>A 类是「一次性门票」，C 类是「按天收停车费」。待得久买门票划算，待得短按天付划算。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">4</span>输入金额，确认下单</h4>
+    <p class="where">位置：基金页「买入/申购」按钮</p>
+    <p class="rule">要做的事：<b>输入金额 → 选支付银行卡 → 确认费率 → 提交</b>。多数基金 10 元或 100 元起购。</p>
+    <p class="pass"><b>关键：</b>下单时间决定成交价。交易日 <b>15:00 前</b>买入，按<b>当天</b>收盘净值成交；<b>15:00 后</b>买入，按<b>下一个交易日</b>净值成交。</p>
+    <div class="say"><b>白话：</b>15:00 是「当日截止线」。过了这条线，你的单子自动排到明天。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">5</span>等确认，看「份额」而不是「金额」</h4>
+    <p class="where">位置：App「我的持仓 / 交易记录」</p>
+    <p class="rule">时间线：<b>T 日 15:00 前下单 → T+1 日确认份额 → T+2 日可查看盈亏</b>。确认后你持有的是「份额」，不是「金额」。</p>
+    <p class="pass"><b>要点：</b>刚买入当天看不到盈亏是正常的，因为净值还没确认。<b>别因为「没显示」就重复下单。</b></p>
+    <div class="say"><b>白话：</b>你付的是钱，拿到的是「份数」。份数 × 每天净值 = 你的钱，净值天天变，份数不变。</div>
+  </div>
+</div>
+
+<h3>10.2 路线 B：场内买入（要证券账户，费率更低）</h3>
+
+<div class="screen">
+  <div class="sc">
+    <h4><span class="no">1</span>开证券账户（一次，约 15 分钟）</h4>
+    <p class="where">在哪做：券商 App（如华泰、中信、东方财富、国金等）线上开户</p>
+    <p class="rule">要做的事：<b>① 身份证 + 人脸识别；② 绑定银行卡（三方存管）；③ 风险测评；④ 视频见证</b>。通常 T+1 交易日开通。</p>
+    <p class="pass"><b>要点：</b>一个人可以开多个证券账户（沪市最多 3 个），但没必要。选佣金低的（现在普遍万分之 1~2.5，最低 5 元起，有的能谈到更低）。</p>
+    <div class="say"><b>白话：</b>这是「进菜市场的门禁卡」，办一次，以后所有场内 ETF 都能买。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">2</span>把钱从银行卡转到证券账户（银证转账）</h4>
+    <p class="where">位置：券商 App「银证转账 / 转入」</p>
+    <p class="rule">要做的事：选「银行 → 证券」，输入金额，实时到账。<b>只能在你绑定的那张卡和证券账户之间转。</b></p>
+    <p class="fail"><b>坑：</b>交易日 16:00 后或周末转账可能不到账，要等下一个交易日。<b>别在周五晚上急着转。</b></p>
+    <div class="say"><b>白话：</b>先把钱从「钱包」放进「市场里的专用口袋」，才能在里面买东西。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">3</span>搜索代码，看清「买一/卖一」价格</h4>
+    <p class="where">位置：交易页搜索框输入 510300</p>
+    <p class="rule">要做的事：看盘口——<b>买一价（别人愿买的最高价）</b>和<b>卖一价（别人愿卖的最低价）</b>。两者之差叫<b>买卖价差</b>，就是你立刻成交要多付的成本。</p>
+    <p class="pass"><b>要点：</b>510300 这种日均成交 78 亿的，价差通常只有 0.001 元，几乎无感；小 ETF 价差可能到 0.01 元，买 10 万就多付 100 元。</p>
+    <div class="say"><b>白话：</b>买一价是「有人出这个价想买」，卖一价是「有人出这个价想卖」。你想马上买，就得接受卖一价。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">4</span>下单：市价还是限价？新手用限价</h4>
+    <p class="where">位置：买入界面，选择委托方式</p>
+    <p class="rule"><b>限价委托：</b>你指定一个价格，只有达到才成交（可能不成交）。<b>市价委托：</b>按当前最优价立刻成交（价格不可控）。<b>新手建议用限价，价格填「卖一价」。</b></p>
+    <p class="pass"><b>要点：</b>场内 ETF 最小买入单位是 <b>1 手 = 100 份</b>。510300 单价约 4 元，一手约 400 元起。</p>
+    <div class="fail"><b>坑：</b>别用市价单去买成交清淡的 ETF——可能瞬间成交在远高于预期的价格上，这叫「滑点」。</div>
+    <div class="say"><b>白话：</b>限价单是「超过这个价我就不买」，市价单是「多少钱都行，快给我」。后者在热闹的市场里容易吃亏。</div>
+  </div>
+  <div class="sc">
+    <h4><span class="no">5</span>成交后核对持仓成本</h4>
+    <p class="where">位置：App「持仓」页</p>
+    <p class="rule">要做的事：核对<b>① 成交价是否在你限价范围内；② 持仓成本价（已含佣金）；③ 份额是否为 100 的整数倍</b>。</p>
+    <p class="pass"><b>要点：</b>场内 ETF <b>免印花税</b>，只收券商佣金（且 ETF 佣金通常没有「最低 5 元」限制，具体问券商）。这是场内比场外便宜的主要原因之一。</p>
+    <div class="say"><b>白话：</b>场外买基金像「网购」，有平台服务费；场内像「批发市场」，只付搬运费。</div>
+  </div>
+</div>
+
+<h3>10.3 卖出：比买入更容易出错的一步</h3>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>环节</th><th>场内 ETF</th><th>场外基金</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>下单时间</td><td>交易时段内（9:30–11:30 / 13:00–15:00）即时成交</td><td>15:00 前按当日净值，之后按下个交易日净值</td></tr>
+    <tr><td>到账速度</td><td class="g">T+1 可卖出，卖出后资金 T+1 可用（提现 T+1~T+2）</td><td class="b">股票型 T+1~T+3 到账，QDII 可能 T+7 以上</td></tr>
+    <tr><td>手续费</td><td class="g">仅券商佣金，免印花税</td><td class="b">赎回费：持有 &lt;7 天通常 1.5%（惩罚性），7 天~1 年 0.5%，1~2 年递减，2 年以上常为 0</td></tr>
+    <tr><td>价格</td><td>你自己挂价，可能成交在任意价位</td><td>按当日收盘净值，你无法议价</td></tr>
+    <tr><td>最小单位</td><td>卖出可零散（不足 100 份可一次卖完）</td><td>按份额，可全部或部分赎回</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card bad">
+  <h4>卖出时最容易踩的三个坑<span class="badge bad">注意</span></h4>
+  <p><b>坑一：持有不满 7 天就卖。</b>场外基金持有少于 7 天，赎回费高达 <b>1.5%</b>——这是监管定的惩罚性费率，专门拦「短炒」。10 万块进去三天出来，光手续费就 1500 元。<b>买入前先想清楚：这笔钱至少半年不用。</b></p>
+  <p><b>坑二：把「跌了」当成「该卖了」。</b>这是新手最大的亏损来源。基金跌是因为它买的股票跌，不是基金本身坏了。判断该不该卖，看的是<b>「当初买它的理由还在不在」</b>（费率变了吗？基金经理换了吗？指数逻辑变了吗？），而不是「现在赚还是亏」。</p>
+  <p><b>坑三：15:00 之后下单，以为按今天价格成交。</b>15:00 后提交的场外赎回单，按<b>下一个交易日</b>的净值算。如果第二天大跌，你会比预期少拿不少钱。<b>要卖就赶在 15:00 前。</b></p>
+  <div class="why"><b>一句话：</b>买入靠研究，卖出靠纪律。<b>提前写下「什么情况下我会卖」，比临场判断靠谱一万倍。</b></div>
+</div>
+
+<h3>10.4 一张图记住整个流程</h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>阶段</th><th>场外（支付宝/天天基金）</th><th>场内（券商 App）</th><th>共同的坑</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>开户</b></td><td>实名 + 绑卡 + 风险测评，1 分钟</td><td>身份证 + 人脸 + 视频见证，T+1 开通</td><td>风险测评别乱填</td></tr>
+    <tr><td><b>入金</b></td><td>直接银行卡付款</td><td>银证转账（交易日 9:00–16:00）</td><td>周末转账不到账</td></tr>
+    <tr><td><b>买入</b></td><td>搜代码 → 选 A/C 类 → 输金额 → 15:00 前提交</td><td>搜代码 → 看买卖价差 → 限价单 → 100 份整数倍</td><td>别看涨幅排行榜挑基金</td></tr>
+    <tr><td><b>确认</b></td><td>T+1 确认份额，T+2 看盈亏</td><td>即时成交，立刻可见</td><td>当天没显示≠没买到</td></tr>
+    <tr><td><b>持有</b></td><td>可设自动定投（推荐）</td><td>可设条件单，但别频繁操作</td><td>别天天看，别追涨杀跌</td></tr>
+    <tr><td><b>卖出</b></td><td>15:00 前提交，注意 7 天/1 年费率档</td><td>挂限价单，注意流动性</td><td>持有 &lt;7 天赎回费 1.5%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card neutral">
+  <h4>最后一件事：新手最该做的不是「买对」，是「开始」<span class="badge mid">建议</span></h4>
+  <p>上面所有内容看完，你很可能还是不敢下手。这很正常。<b>解决办法不是继续研究，而是用一笔「亏光了也不心疼」的钱，把整个流程真跑一遍。</b></p>
+  <p>比如 500 块。走完开户 → 买入 → 确认份额 → 看着它涨跌一个月 → 卖出 → 看钱回到银行卡。这一圈走完，你对基金的理解会超过读十篇文章。<b>因为你终于知道「钱是怎么进去、怎么出来的」了。</b></p>
+  <div class="why"><b>记住：</b>纸上得来终觉浅。所有关于「好基金坏基金」的知识，只有在你自己持有过、跌过、慌过之后，才会真正变成你的。</div>
+</div>
+
 <div class="disc">
-  <p><b>关于本文的数据来源与时效</b></p>
+  <p><b>关于第 09、10 节的数据来源与时效</b></p>
+  <p>第 09 节基金数据来源：大波浪数据（yyqyx.com，沪深300 ETF 横向对比，行情日 2026-12-01）、天天基金 f10 基金档案（510300/510310 费率，净资产截止 2026-09-30）、中国证券报（2025-12-29，中证 A500 ETF 总规模破 3000 亿）、东方财富（2025-12-26，A500 ETF 规模排名）、investorscn（2026-06-26，A500 产品对比）、中国基金报（银河证券中长期业绩榜，2025 年二季度末，鹏华丰享）、搜狐财经（2026 纯债基金盘点，建信鑫享短债，2025-12-31）。</p>
+  <p>第 10 节流程说明基于公开的基金销售与证券交易通用规则（T+1 确认、15:00 截止、7 天内赎回费 1.5%、场内 100 份一手等），具体以你所选平台和券商的最新规则为准。</p>
+  <p><b>重要声明：</b>本文列出的所有基金代码、名称、费率与规模仅作为「公开信息整理」与「筛选思路示例」，<b>不构成任何买入、卖出或持有的投资建议</b>。基金过往业绩不预示未来表现，投资有风险，决策与后果由投资者自行承担。规模、费率、业绩数据随时变化，下单前请以基金公司最新公告和销售平台页面为准。</p>
+</div>
+
+<div class="disc">
+  <p><b>关于全文其余章节的数据来源</b></p>
   <p>文中所有数字均来自公开报道，来源已标注在每张卡片下方，主要包括：新浪财经（2024-11-19 ETF 降费、2025-01-06 连续 9 年跑赢沪深300 统计）、中国基金报 / 蚂蚁基金（2025-09-19，2.15 亿基民数据）、澎湃新闻·新华财经·面包财经（2024-12-31，2024 年清盘统计）、21 世纪经济报道（2024-03-19，迷你基金与清盘规则）、界面新闻（2022-08-22 风格漂移、2015-08-31 基金经理变更）、网易财经 / 证券时报（2022 年爆款基金回本）、晨星 Morningstar（近 20 年爆款基金研究，经搜狐财经整理）、中国银河证券基金研究中心（1998—2023 上半年累计利润）。</p>
   <p>数据反映的是报道发布时的情况，市场会变化，具体产品的费率和规模请以基金公司最新公告和销售平台页面为准。文中提到的具体基金名称仅用于说明现象，<b>不构成任何买入或卖出建议</b>。投资有风险，决策请自己承担。</p>
 </div>
