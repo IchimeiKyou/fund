@@ -129,6 +129,21 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sa
 .disc{font-size:13px; color:var(--ink3); margin-top:40px; padding-top:20px; border-top:1px solid var(--line); line-height:1.8}
 .src{font-size:12.5px; color:var(--ink3)}
 .src a{color:var(--ink3); text-decoration:underline dotted}
+
+/* 5 分钟过筛流程 */
+.screen{counter-reset:sc; margin:22px 0}
+.sc{position:relative; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:12px; padding:18px 22px 16px 22px; margin:14px 0}
+.sc h4{margin:0 0 4px; font-size:16.5px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.sc h4 .no{flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-size:14px; font-weight:800; display:inline-flex; align-items:center; justify-content:center}
+.sc .where{font-size:13px; color:var(--ink3); margin:0 0 10px}
+.sc .rule{font-size:15px; margin:8px 0}
+.sc .rule b{color:var(--accent)}
+.sc .pass,.sc .fail{font-size:14px; margin:6px 0; padding:8px 12px; border-radius:8px}
+.sc .pass{background:var(--good-bg); color:var(--good)}
+.sc .fail{background:var(--bad-bg); color:var(--bad)}
+.sc .pass b,.sc .fail b{font-weight:800}
+.sc .say{font-size:14.5px; color:var(--ink2); background:#fafbfd; border-radius:8px; padding:10px 13px; margin-top:10px}
+.sc .say b{color:var(--ink)}
 @media(max-width:640px){
   header.hero h1{font-size:25px}
   .toc ol{columns:1}
@@ -160,6 +175,7 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sa
     <li><a href="#s5">比"选基金"更重要的事：别乱操作</a></li>
     <li><a href="#s6">术语小抄（看不懂就翻这里）</a></li>
     <li><a href="#s7">给新手的 8 条落地建议</a></li>
+    <li><a href="#s8">手把手：一只基金，5 分钟怎么过筛</a></li>
   </ol>
 </div>
 
@@ -1078,6 +1094,95 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sa
     <li><b>配一点债券基金。</b>"20% 股票 + 80% 债券"的组合，收益和沪深300 相近，但最大回撤只有 5% 对 24%。少跌，才拿得住。</li>
     <li><b>基金换人了，当成新基金重新评估。</b>你买的历史业绩是前任做的，不代表现在管钱的人。</li>
   </ol>
+</div>
+
+<h2 id="s8"><span class="num">08</span>手把手：一只基金，5 分钟怎么过筛</h2>
+<p class="lead">上一节是「原则」，这一节是「动作」。你在任何基金 App 里点开一只基金，按下面 6 步顺序看，<b>任何一步不过，直接关掉看下一只</b>——不用纠结，也不用觉得可惜。全市场有上万只基金，你不需要找到最好的一只，只需要排除掉明显不该买的那一批。</p>
+
+<div class="screen">
+
+  <div class="sc">
+    <h4><span class="no">1</span>先看「成立时间」——少于 3 年的直接跳过</h4>
+    <p class="where">位置：基金详情页最上方 / 「基金概况」里的「成立日期」</p>
+    <p class="rule">要求：<b>成立满 3 年，最好满 5 年</b>。原因很简单——A 股一轮完整的涨跌周期大约 3–5 年。一只只经历过上涨的基金，等于没考过试的学生，你看不出它在下跌时是什么样。</p>
+    <p class="pass"><b>过：</b>成立日期在 3 年前，且完整经历过一次大跌（比如 2022 年那种）。</p>
+    <p class="fail"><b>不过：</b>「成立于 2024 年 3 月」「近一年收益 68%」——这种页面最漂亮，但你不知道它跌起来什么样。</p>
+    <div class="say"><b>白话：</b>这就像相亲只看对方朋友圈的高光照片。你要看的是他加班到凌晨、被领导骂完那天是什么状态。</div>
+  </div>
+
+  <div class="sc">
+    <h4><span class="no">2</span>再看「规模」——小于 2 亿、大于 200 亿都要多想一下</h4>
+    <p class="where">位置：「基金概况」里的「资产规模」，注意看是<b>最新季报</b>的数，不是首页宣传的数</p>
+    <p class="rule">要求：<b>2 亿 ~ 200 亿之间</b>。低于 2 亿有清盘风险（连续 60 个工作日低于 5000 万就触发清盘红线）；高于 200 亿则「船大难掉头」，基金经理看中的小盘股买不进去，超额收益往往被规模吃掉。</p>
+    <p class="pass"><b>过：</b>规模 10 亿、30 亿这种量级，最舒服。</p>
+    <p class="fail"><b>不过：</b>规模 8000 万（随时可能清盘）；或者从 5 亿一年暴涨到 300 亿（爆款后遗症）。</p>
+    <div class="say"><b>白话：</b>太小的小饭馆说关门就关门，你的钱要等清算流程；太大的连锁店菜就不好吃了，因为只能做标准化的大锅菜。</div>
+  </div>
+
+  <div class="sc">
+    <h4><span class="no">3</span>「费率」——管理费 + 托管费，超过 1.0% 就要有理由</h4>
+    <p class="where">位置：详情页的「交易规则」或「费率结构」</p>
+    <p class="rule">要求：<b>指数基金 ≤ 0.20%（管理 0.15% + 托管 0.05%），主动基金 ≤ 1.20%</b>。2024 年 11 月那轮降费之后，主流宽基 ETF 已经全面进入「0.15%+0.05%」这一档。费率是<b>唯一 100% 确定的成本</b>——收益是猜的，费率是扣的。</p>
+    <p class="pass"><b>过：</b>管理费 0.15%、托管费 0.05%。</p>
+    <p class="fail"><b>不过：</b>管理费 1.5% 还叠加「销售服务费 0.4%」的 C 类份额长期持有——一年多扣掉 1.9%，等于先输 1.9%。</p>
+    <div class="say"><b>白话：</b>两个面馆味道一样，一家每碗抽 2 毛，一家每碗抽 1 块 5。你吃十年，差出来的是一台冰箱。</div>
+  </div>
+
+  <div class="sc">
+    <h4><span class="no">4</span>「业绩」——看「每年」而不是「累计」，看「跌的时候」而不是「涨的时候」</h4>
+    <p class="where">位置：「业绩表现」里的<b>年度涨幅表</b>（不是首页那个大大的「近一年 +45%」）</p>
+    <p class="rule">要求：<b>把每年的数字和沪深300 同年比一遍</b>。你要找的不是「某一年第一名」，而是「<b>没有哪一年掉队</b>」。特别注意大跌年份（2018、2022）——那一年它跌得比指数少多少，才是真正的能力。</p>
+    <p class="pass"><b>过：</b>7 年里 6 年跑赢、1 年小输，且 2022 年跌幅小于沪深300。</p>
+    <p class="fail"><b>不过：</b>「近一年 +68%，近三年 −12%」——说明它的收益全来自最近一波行情，前面在亏。</p>
+    <div class="say"><b>白话：</b>看一个人开车稳不稳，不是看他高速上能开多快，是看他下雨天、夜路、堵车时有没有慌。</div>
+  </div>
+
+  <div class="sc">
+    <h4><span class="no">5</span>「最大回撤」——这个数字决定你能不能拿住</h4>
+    <p class="where">位置：「风险指标」里的「最大回撤」（有些 App 藏在「更多数据」里）</p>
+    <p class="rule">要求：<b>先问自己「这个跌幅我能扛住不卖吗」</b>。股票基金最大回撤 30%–45% 是常态，沪深300 历史上到过 46%。如果你看到 −40% 就心慌想割肉，那这只基金对你来说就是「不该买」，哪怕它长期收益再好。</p>
+    <p class="pass"><b>过：</b>回撤 25%，你心里想「跌 25% 我还睡得着」。</p>
+    <p class="fail"><b>不过：</b>回撤 45%，而你上次亏 10% 就整夜睡不着——那你该去第 6 步配债基，而不是硬扛。</p>
+    <div class="say"><b>白话：</b>买鞋先量脚。基金再好，回撤超过你的心理承受线，你也会在最低点卖掉——那时它的长期收益跟你一点关系都没有。</div>
+  </div>
+
+  <div class="sc">
+    <h4><span class="no">6</span>最后看「人」和「持仓」——名字和重仓股对不对得上</h4>
+    <p class="where">位置：「基金经理」看任职年限；「基金持仓」看前十大重仓股</p>
+    <p class="rule">要求：<b>① 现任经理任职满 3 年</b>（不满 3 年，前面的业绩不是他做的，等于没参考）；<b>② 前十大重仓股要符合基金名字</b>——叫「消费精选」结果重仓全是半导体，就是风格漂移。</p>
+    <p class="pass"><b>过：</b>经理任职 6 年、穿越过牛熊；「消费」基金重仓白酒、家电、乳业。</p>
+    <p class="fail"><b>不过：</b>经理上任 7 个月；「稳健增长」基金重仓 5 只 AI 概念股。</p>
+    <div class="say"><b>白话：</b>你点的是一份「家常菜」，端上来是麻辣火锅——不是不能吃，但它不是你要的，而且你不知道后厨还会换什么。</div>
+  </div>
+
+</div>
+
+<div class="tip">
+  <b>6 步全过之后，还有最后一道闸：先买一点点。</b>不用一次投满。先放一笔「亏光了也不影响生活」的钱进去，持有 3–6 个月，看看自己真实的反应——涨了会不会想加杠杆，跌了会不会想清仓。<b>你对这只基金的真实了解，不是看资料看出来的，是拿着钱熬过一个下跌周期熬出来的。</b>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>步骤</th><th>看什么</th><th>合格线</th><th>不合格就</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>成立时间</td><td class="g">满 3 年，穿越过一轮大跌</td><td class="b">跳过</td></tr>
+    <tr><td>2</td><td>资产规模</td><td class="g">2 亿 ~ 200 亿</td><td class="b">跳过</td></tr>
+    <tr><td>3</td><td>管理费 + 托管费</td><td class="g">指数 ≤0.20%，主动 ≤1.20%</td><td class="b">换同类低费率</td></tr>
+    <tr><td>4</td><td>年度业绩</td><td class="g">多数年份跑赢，大跌年跌得少</td><td class="b">跳过</td></tr>
+    <tr><td>5</td><td>最大回撤</td><td class="g">跌幅在你心理承受范围内</td><td class="b">降仓位或换债基</td></tr>
+    <tr><td>6</td><td>经理任职 + 重仓股</td><td class="g">任职满 3 年，持仓对得上名字</td><td class="b">跳过</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card neutral">
+  <h4>关于「选购建议」，必须说清楚的三件事<span class="badge mid">重要</span></h4>
+  <p><b>第一，本文不推荐任何具体基金。</b>上面 6 步是「排除法」，帮你把明显不该买的筛掉，但它不告诉你该买哪一只。真正的选择还取决于你的收入稳定性、家庭负担、已有资产——这些只有你自己知道。</p>
+  <p><b>第二，「好基金」是相对的，会随时间变化。</b>今天费率 0.15% 的宽基，三年前还是 0.5%；今天规模舒服的基金，明年可能被买成 300 亿。所有数字都要以你下单那天、销售平台上的最新公告为准。</p>
+  <p><b>第三，顺序比标准更重要。</b>很多人失败不是因为标准错了，而是因为顺序反了——先看「近一年涨幅排行榜」挑出最猛的，再去找理由说服自己。正确的顺序是：<b>先排除（1–3 步），再看表现（4–5 步），最后看人（第 6 步）</b>。</p>
+  <div class="why"><b>一句话总结：</b>你不需要「选出最好的」，你只需要「不选明显错的」。前者靠运气，后者靠流程——而流程是可以重复的。</div>
 </div>
 
 <div class="disc">
